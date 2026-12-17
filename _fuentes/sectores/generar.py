@@ -86,14 +86,21 @@ SECTORES = [
         msg="Hola, me interesa una máquina vending para una planta o fábrica",
     ),
     dict(
-        slug="escuelas", nombre="Escuelas", icono="ti-school",
-        foto="escuelas.jpg", publicar=False,  # pendiente: reglas de alimentos en escuelas (2025)
+        slug="escuelas", nombre="Escuelas y universidades", icono="ti-school",
+        foto="escuelas.jpg", publicar=True,
         title="Máquinas vending para escuelas y universidades",
         h1="Máquinas vending para escuelas y universidades",
-        desc="",
-        intro="",
-        razones=[],
-        maquinas=[],
+        desc="Máquinas vending para escuelas y universidades en CDMX y Estado de México, con surtido permitido por los lineamientos de alimentación escolar: agua y productos sin sellos de advertencia.",
+        intro="Alumnos, maestros y personal pasan muchas horas en el plantel. Una máquina vending les ofrece agua y productos permitidos durante toda la jornada. En escuelas solo surtimos productos sin sellos de advertencia, como piden los lineamientos vigentes.",
+        razones=[
+            ("ti-shield-check", "Surtido permitido", "En escuelas solo surtimos productos sin sellos ni leyendas de advertencia, porque los lineamientos prohíben venderlos dentro de los planteles, también en máquinas."),
+            ("ti-droplet", "Agua a la mano", "Agua simple disponible durante toda la jornada, para alumnos, maestros y personal."),
+            ("ti-adjustments", "Productos definidos contigo", "Armamos contigo la lista de productos de tu plantel, dentro de lo que permiten los lineamientos."),
+            PAGO,
+        ],
+        nota=('Desde el 29 de marzo de 2025 rigen los lineamientos de la SEP y la Secretaría de Salud para la venta de alimentos y bebidas en las escuelas del Sistema Educativo Nacional, públicas y particulares. '
+              'Puedes consultarlos en el <a href="https://dof.gob.mx/nota_detalle.php?codigo=5740005&amp;fecha=30/09/2024" target="_blank" rel="noopener">Diario Oficial de la Federación del 30 de septiembre de 2024</a>.'),
+        maquinas=["hiboupro", "coollocker", "hibou52"],
         msg="Hola, me interesa una máquina vending para una escuela",
     ),
     dict(
@@ -251,6 +258,10 @@ nav.top { background: white; border-bottom: 1px solid var(--border); position: s
 .reason-icon { width: 52px; height: 52px; background: var(--blue-pale); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--blue-mid); margin-bottom: 1rem; }
 .reason h3 { font-size: 16px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.4rem; }
 .reason p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+.s-note { display: flex; gap: 10px; align-items: flex-start; max-width: 880px; margin: 1.75rem auto 0; background: var(--bg-soft); border: 1px dashed var(--blue-muted); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+.s-note i { font-size: 20px; color: var(--blue-mid); margin-top: 1px; }
+.s-note a { color: var(--blue-mid); font-weight: 600; text-decoration: underline; }
 
 /* MÁQUINAS RECOMENDADAS */
 .machines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
@@ -573,6 +584,8 @@ def pagina(s, publicados) -> str:
       </div>""")
     maqs = "\n".join(maqs)
 
+    nota = f'\n    <p class="s-note"><i class="ti ti-file-invoice"></i> <span>{s["nota"]}</span></p>' if s.get("nota") else ""
+
     preguntas = "\n".join(
         f"""      <details>
         <summary>{e(q)} <i class="ti ti-plus" aria-hidden="true"></i></summary>
@@ -655,7 +668,7 @@ def pagina(s, publicados) -> str:
     </div>
     <div class="reasons">
 {razones}
-    </div>
+    </div>{nota}
   </div>
 </section>
 

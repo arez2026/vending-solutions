@@ -57,6 +57,10 @@ nav.top { background: white; border-bottom: 1px solid var(--border); position: s
 .reason h3 { font-size: 16px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.4rem; }
 .reason p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 
+.s-note { display: flex; gap: 10px; align-items: flex-start; max-width: 880px; margin: 1.75rem auto 0; background: var(--bg-soft); border: 1px dashed var(--blue-muted); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+.s-note i { font-size: 20px; color: var(--blue-mid); margin-top: 1px; }
+.s-note a { color: var(--blue-mid); font-weight: 600; text-decoration: underline; }
+
 /* MÁQUINAS RECOMENDADAS */
 .machines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .machine { background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
