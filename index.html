@@ -378,6 +378,27 @@
     /* cuando aparece la barra inferior, el botón flotante se oculta (la barra ya trae WhatsApp) */
     body.bar-visible .wa-float { opacity: 0; pointer-events: none; }
 
+
+    /* CATÁLOGO COMPLETO POR WHATSAPP */
+    .proveedor-banner a.proveedor-wa { background: #25D366; color: white; }
+
+    /* TABLA COMPARATIVA */
+    .compare { max-width: 880px; margin: 2.5rem auto 0; }
+    .compare h3 { text-align: center; font-size: 20px; font-weight: 800; color: var(--blue-dark); margin-bottom: 1rem; }
+    .compare-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: white; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .compare-table th, .compare-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table thead th { background: var(--bg-soft); color: var(--blue-dark); font-weight: 800; }
+    .compare-table thead th.cmp-hi { background: var(--blue-dark); color: white; }
+    .compare-table tbody th { color: var(--blue-dark); font-weight: 700; width: 26%; }
+    .compare-table td { color: var(--text-muted); }
+    .compare-table td.cmp-hi { background: #EEF3FF; color: var(--blue-dark); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* TEXTO CORTO DE BOTONES EN CELULAR */
+    .btn-txt-sm { display: none; }
+
     /* RESPONSIVE */
     @media (max-width: 1024px) {
       .catalog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -412,8 +433,27 @@
       .form-row { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .top-banner a { display: inline-block; margin-left: 0; }
-      .hero-trust { gap: 0.5rem 1.25rem; }
+      .top-banner { padding: 8px 2.25rem 8px 0.75rem; font-size: 12.5px; }
+      .tb-extra { display: none; }
+      .top-banner a { margin-left: 6px; }
+      .nav-inner { height: 60px; }
+      .nav-logo img { height: 42px; }
+      .hero { min-height: 0; padding: 1.75rem 0 2.25rem; }
+      .hero-content { gap: 1.75rem; }
+      .hero-badge { margin-bottom: 0.9rem; }
+      .hero-desc { font-size: 15.5px; line-height: 1.6; margin-bottom: 1.25rem; }
+      .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+      .btn-hero-primary, .btn-hero-wa { display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 10px; font-size: 14.5px; }
+      .btn-txt-lg { display: none; }
+      .btn-txt-sm { display: inline; }
+      .hero-trust { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; }
+      .compare-table thead { display: none; }
+      .compare-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
+      .compare-table tbody tr:last-child { border-bottom: none; }
+      .compare-table tbody th { grid-column: 1 / -1; width: auto; border-bottom: none; padding: 12px 12px 4px; font-size: 14px; }
+      .compare-table td { border-bottom: none; padding: 4px 12px 12px; font-size: 13px; }
+      .compare-table td.cmp-hi { background: none; }
+      .compare-table td::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 700; color: var(--blue-mid); margin-bottom: 2px; }
       .float-bar { padding: 10px 1rem; }
       .float-bar-text { display: none; }
       .float-bar-actions { width: 100%; }
@@ -426,7 +466,7 @@
 
 <!-- TOP BANNER -->
 <div class="top-banner" id="topBanner">
-  <strong>¡Instalación GRATIS en comodato!</strong> Sin contrato forzoso · Mantenimiento y surtido incluidos
+  <strong>¡Instalación GRATIS en comodato!</strong> <span class="tb-extra">Sin contrato forzoso · Mantenimiento y surtido incluidos</span>
   <a href="#contacto">Solicitar ahora →</a>
   <button class="top-banner-close" aria-label="Cerrar aviso" onclick="document.getElementById('topBanner').style.display='none'"><i class="ti ti-x"></i></button>
 </div>
@@ -435,7 +475,7 @@
 <nav>
   <div class="nav-inner">
     <a href="#" class="nav-logo" aria-label="Vending Solutions México — inicio">
-      <img src="img/logo.png" alt="Vending Solutions México" width="144" height="52" />
+      <img src="img/logo-sm.webp" alt="Vending Solutions México" width="144" height="52" />
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#maquinas">Máquinas</a></li>
@@ -466,7 +506,7 @@
       <h1>Máquinas vending para tu <span>empresa o corporativo</span></h1>
       <p class="hero-desc">Distribuimos e instalamos máquinas de botana mixta y refrigerada en tu empresa. En comodato sin inversión, en renta o en venta, con factura.</p>
       <div class="hero-btns">
-        <a href="#contacto" class="btn-hero-primary">Solicitar cotización gratis</a>
+        <a href="#contacto" class="btn-hero-primary"><span class="btn-txt-lg">Solicitar cotización gratis</span><span class="btn-txt-sm">Cotizar gratis</span></a>
         <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20una%20máquina%20vending" target="_blank" rel="noopener" class="btn-hero-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
       </div>
       <div class="hero-trust">
@@ -481,6 +521,7 @@
       <p>Déjanos tus datos y te contactamos para armar tu propuesta.</p>
       <form class="hero-card-form js-form" action="https://formspree.io/f/xzdlpnrn" method="POST">
         <input type="hidden" name="_subject" value="Nueva cotización desde vendingsolutions.mx (hero)" />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
         <input type="text" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="name" required />
         <input type="text" name="empresa" placeholder="Nombre de tu empresa" aria-label="Nombre de tu empresa" autocomplete="organization" />
         <input type="email" name="email" placeholder="Correo electrónico" aria-label="Correo electrónico" autocomplete="email" required />
@@ -530,7 +571,6 @@
     <div class="trust-item"><i class="ti ti-refresh"></i> Comodato, renta o venta</div>
     <div class="trust-item"><i class="ti ti-credit-card"></i> Efectivo y tarjeta</div>
     <div class="trust-item"><i class="ti ti-file-invoice"></i> Facturamos (CFDI)</div>
-    <div class="trust-item"><i class="ti ti-brand-whatsapp"></i> Atención por WhatsApp</div>
   </div>
 </div>
 
@@ -556,8 +596,8 @@
           <div class="catalog-specs">
             <div class="catalog-spec"><i class="ti ti-package"></i> 52 posiciones</div>
             <div class="catalog-spec"><i class="ti ti-credit-card"></i> Tarjeta y efectivo</div>
-            <div class="catalog-spec"><i class="ti ti-refresh"></i> Surtido incluido</div>
-            <div class="catalog-spec"><i class="ti ti-tools"></i> Mantenimiento incluido</div>
+            <div class="catalog-spec"><i class="ti ti-check"></i> Comodato, renta o venta</div>
+            <div class="catalog-spec"><i class="ti ti-shield-check"></i> Instalación en 48 h</div>
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
@@ -579,7 +619,7 @@
             <div class="catalog-spec"><i class="ti ti-temperature-minus"></i> Temp. controlada</div>
             <div class="catalog-spec"><i class="ti ti-device-tablet"></i> Pantalla 22"</div>
             <div class="catalog-spec"><i class="ti ti-credit-card"></i> Tarjeta y efectivo</div>
-            <div class="catalog-spec"><i class="ti ti-tools"></i> Mantenimiento incluido</div>
+            <div class="catalog-spec"><i class="ti ti-shield-check"></i> Instalación en 48 h</div>
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
@@ -666,7 +706,7 @@
           <div class="catalog-specs">
             <div class="catalog-spec"><i class="ti ti-droplet"></i> Solo bebidas</div>
             <div class="catalog-spec"><i class="ti ti-temperature-minus"></i> Bebidas frías</div>
-            <div class="catalog-spec"><i class="ti ti-refresh"></i> Surtido incluido</div>
+            <div class="catalog-spec"><i class="ti ti-check"></i> Comodato, renta o venta</div>
             <div class="catalog-spec"><i class="ti ti-credit-card"></i> Tarjeta y efectivo</div>
           </div>
           <div class="catalog-cta">
@@ -680,12 +720,12 @@
   </div>
 </section>
 
-<!-- PROVEEDOR BANNER -->
+<!-- CATÁLOGO COMPLETO -->
 <div class="proveedor-banner">
   <div class="container">
-    <p>Equipo e infraestructura suministrada por</p>
-    <h3>Coin City México — La única tienda vending en línea</h3>
-    <a href="https://coincitymexico.com" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Ver catálogo completo</a>
+    <p>Equipos nuevos de Hibou, AMS, Jofemar y Vendo</p>
+    <h3>¿Buscas otro modelo? Pídenos el catálogo completo</h3>
+    <a href="https://wa.me/525580387757?text=Hola,%20quiero%20el%20catálogo%20completo%20de%20máquinas%20vending" target="_blank" rel="noopener" class="proveedor-wa"><i class="ti ti-brand-whatsapp"></i> Pedir catálogo por WhatsApp</a>
   </div>
 </div>
 
@@ -727,13 +767,32 @@
         <div class="plan-icon"><i class="ti ti-shopping-bag"></i></div>
         <h3>Venta</h3>
         <p class="plan-sub">Equipo propio</p>
-        <p>Adquiere tu máquina nueva de marcas líderes como Hibou, AMS, Jofemar y Vendo, con asesoría para elegir el modelo ideal y mantenimiento opcional con costo aparte.</p>
+        <p>Adquiere tu máquina nueva de marcas líderes como Hibou, AMS, Jofemar y Vendo, con asesoría para elegir el modelo ideal y, si lo necesitas, mantenimiento y surtido con costo aparte.</p>
         <ul class="plan-list">
           <li><i class="ti ti-check"></i> Equipo nuevo de marcas reconocidas</li>
           <li><i class="ti ti-check"></i> Te ayudamos a elegir el modelo</li>
           <li><i class="ti ti-check"></i> Factura CFDI</li>
         </ul>
         <a href="#contacto" class="plan-cta" data-modalidad="Venta">Cotizar compra</a>
+      </div>
+    </div>
+
+    <div class="compare">
+      <h3>Compara las modalidades</h3>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead><tr><th scope="col"><span class="sr-only">Concepto</span></th><th scope="col" class="cmp-hi">Comodato</th><th scope="col">Renta</th><th scope="col">Venta</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inversión inicial</th><td class="cmp-hi" data-l="Comodato">Ninguna</td><td data-l="Renta">Mensualidad fija</td><td data-l="Venta">Compra del equipo</td></tr>
+            <tr><th scope="row">Instalación</th><td class="cmp-hi" data-l="Comodato">Gratis</td><td data-l="Renta">Se cotiza</td><td data-l="Venta">Se cotiza</td></tr>
+            <tr><th scope="row">Tiempo de instalación</th><td class="cmp-hi" data-l="Comodato">Menos de 48 h hábiles</td><td data-l="Renta">Menos de 48 h hábiles</td><td data-l="Venta">Menos de 48 h hábiles</td></tr>
+            <tr><th scope="row">Surtido</th><td class="cmp-hi" data-l="Comodato">Nosotros</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Tu empresa, o nosotros con costo aparte</td></tr>
+            <tr><th scope="row">Productos y precios</th><td class="cmp-hi" data-l="Comodato">Nosotros</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Tu empresa</td></tr>
+            <tr><th scope="row">Mantenimiento</th><td class="cmp-hi" data-l="Comodato">Incluido</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Opcional, con costo aparte</td></tr>
+            <tr><th scope="row">Contrato forzoso</th><td class="cmp-hi" data-l="Comodato">No</td><td data-l="Renta">No</td><td data-l="Venta">No aplica</td></tr>
+            <tr><th scope="row">Factura CFDI</th><td class="cmp-hi" data-l="Comodato">Sí</td><td data-l="Renta">Sí</td><td data-l="Venta">Sí</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
     <p class="plans-download"><a href="presentacion-vending-solutions.pdf" download><i class="ti ti-file-download"></i> Descarga nuestra presentación comercial en PDF</a> para compartirla con tu equipo.</p>
@@ -963,7 +1022,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-question" onclick="toggleFaq(this)">¿Quién se encarga del mantenimiento y el surtido? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Depende de la modalidad. En <strong>comodato</strong>, nosotros: el mantenimiento preventivo, las reparaciones y el reabastecimiento de productos corren por nuestra cuenta. En <strong>renta</strong>, tu empresa surte la máquina y se hace cargo de ella. En <strong>venta</strong>, ofrecemos mantenimiento como servicio aparte, con factura.</div>
+        <div class="faq-answer">Depende de la modalidad. En <strong>comodato</strong>, nosotros: el mantenimiento preventivo, las reparaciones y el reabastecimiento de productos corren por nuestra cuenta. En <strong>renta</strong>, tu empresa surte la máquina y se hace cargo de ella. En <strong>venta</strong>, la máquina es tuya: puedes contratarnos el mantenimiento y el surtido, con costo aparte y con factura.</div>
       </div>
       <div class="faq-item">
         <div class="faq-question" onclick="toggleFaq(this)">¿Cuánto tiempo tarda la instalación? <i class="ti ti-plus"></i></div>
@@ -1032,6 +1091,7 @@
         <p class="form-sub">Te responderemos con una cotización personalizada a la brevedad.</p>
         <form class="js-form" action="https://formspree.io/f/xzdlpnrn" method="POST">
           <input type="hidden" name="_subject" value="Nuevo mensaje desde vendingsolutions.mx (contacto)" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <div class="form-row">
             <div class="form-group"><label for="c-nombre">Nombre</label><input id="c-nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
             <div class="form-group"><label for="c-empresa">Empresa</label><input id="c-empresa" type="text" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization" /></div>
@@ -1077,7 +1137,7 @@
 <footer>
   <div class="footer-top">
     <div>
-      <div class="footer-logo"><img src="img/logo.png" alt="Vending Solutions México" width="144" height="52" loading="lazy" /></div>
+      <div class="footer-logo"><img src="img/logo-sm.webp" alt="Vending Solutions México" width="144" height="52" loading="lazy" /></div>
       <p class="footer-desc">Distribuidores de máquinas vending de botana mixta y refrigerada para negocios y corporativos en CDMX y área metropolitana.</p>
     </div>
     <div class="footer-col">
