@@ -1,0 +1,835 @@
+#!/usr/bin/env python3
+"""Genera las páginas por sector de vendingsolutions.mx.
+
+Uso (desde la raíz del repo):  python3 _fuentes/sectores/generar.py
+
+Escribe:
+  - css/sectores.css               estilos compartidos de las páginas por sector
+  - sectores/<slug>/index.html     una página por sector con publicar=True
+
+Los íconos se copian de index.html para que siempre sean los mismos.
+Reglas de contenido: no inventar cifras, clientes ni testimonios; gratis,
+surtido y mantenimiento incluidos solo en comodato.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+SITIO = "https://vendingsolutions.mx"
+TEL = "+52 55 8038 7757"
+WA = "https://wa.me/525580387757?text="
+FORM = "https://formspree.io/f/xzdlpnrn"
+
+
+def wa(msg: str) -> str:
+    return WA + msg.replace(" ", "%20")
+
+
+def e(t: str) -> str:
+    return html.escape(t, quote=True)
+
+
+# ---------------------------------------------------------------- máquinas
+# Textos tomados del catálogo de index.html
+MAQUINAS = {
+    "hibou52": ("hibou-52-mixta.webp", "Hibou 52 Mixta", "HIBOU", "BOTANA MIXTA",
+                "Máquina mixta para snacks con 52 posiciones. Ideal para oficinas y corporativos de cualquier tamaño."),
+    "hiboupro": ("hibou-pro-refrigerada.webp", "Hibou Pro + Touch 22\" Refrigerada", "HIBOU", "REFRIGERADA",
+                 "Máquina refrigerada con pantalla táctil de 22\". Bebidas frías, lácteos y alimentos frescos."),
+    "amscombo": ("ams-combo-39.webp", "AMS Combo 39\"", "AMS", "COMBO",
+                 "Máquina combinada que integra snacks y bebidas en un solo equipo. Pantalla de 39\" para mayor impacto visual."),
+    "jofemar": ("jofemar-vision-plus.webp", "Jofemar Vision Plus Refrigerada", "JOFEMAR", "PREMIUM",
+                "Máquina refrigerada de alta gama para alimentos frescos, ensaladas y bebidas. La opción premium para corporativos."),
+    "coollocker": ("cool-locker.webp", "Cool Locker Vending 20 Celdas", "IMP", "LOCKER",
+                   "Sistema de casilleros refrigerados con 20 celdas. Perfecto para hospitales, gimnasios y hoteles."),
+    "vendo821": ("vendo-821-refresh.webp", "Vendo 821 Refresh", "VENDO", "BEBIDAS",
+                 "Máquina especializada en bebidas frías en lata y botella. Robusta y de gran capacidad para áreas de alto tráfico."),
+}
+
+PAGO = ("ti-credit-card", "Tarjeta y efectivo",
+        "Las máquinas aceptan efectivo y tarjeta de crédito o débito, para que nadie tenga que traer cambio.")
+
+# ---------------------------------------------------------------- sectores
+SECTORES = [
+    dict(
+        slug="corporativos", nombre="Corporativos y oficinas", icono="ti-building-skyscraper",
+        foto="corporativos.jpg", publicar=True,
+        title="Máquinas vending para oficinas y corporativos en CDMX",
+        h1="Máquinas vending para oficinas y corporativos",
+        desc="Máquinas vending de snacks y bebidas para oficinas y corporativos en CDMX y Estado de México. En comodato sin inversión, con surtido y mantenimiento incluidos; también renta y venta.",
+        intro="Tu equipo compra snacks, bebidas frías o alimentos frescos sin salir del edificio. En comodato instalamos la máquina sin costo y nos encargamos del surtido y el mantenimiento; tu empresa solo aporta el espacio.",
+        razones=[
+            ("ti-clock-24", "Sin salir de la oficina", "Una opción a la mano entre juntas, a cualquier hora, sin bajar a la calle ni perder tiempo en traslados."),
+            ("ti-gift", "Sin costo en comodato", "La máquina no le cuesta nada a tu empresa: la instalamos, la surtimos y le damos mantenimiento."),
+            ("ti-adjustments", "Surtido a la medida", "Ajustamos los productos a lo que más le gusta a tu equipo, desde botanas hasta opciones frescas en máquinas refrigeradas."),
+            PAGO,
+        ],
+        maquinas=["hibou52", "jofemar", "hiboupro"],
+        msg="Hola, me interesa una máquina vending para mi oficina",
+    ),
+    dict(
+        slug="fabricas", nombre="Fábricas y plantas", icono="ti-building-factory-2",
+        foto="fabricas.jpg", publicar=True,
+        title="Máquinas vending para fábricas y plantas industriales",
+        h1="Máquinas vending para fábricas y plantas industriales",
+        desc="Máquinas vending para fábricas, plantas y naves industriales en CDMX y Estado de México. Servicio las 24 horas para todos los turnos. Comodato sin inversión, renta o venta.",
+        intro="En una planta con varios turnos, el comedor o la tienda no siempre están abiertos. Una máquina vending da servicio las 24 horas, cerca del área de trabajo, para que tu personal compre bebidas y botanas en sus descansos.",
+        razones=[
+            ("ti-clock-24", "Para todos los turnos", "La máquina vende de día, de noche y en fin de semana, sin que nadie tenga que atenderla."),
+            ("ti-droplet", "Bebidas frías a la mano", "Agua y bebidas frías cerca de las áreas de trabajo, para que tu personal se hidrate en sus descansos."),
+            ("ti-refresh", "Surtido constante en comodato", "En comodato reabastecemos periódicamente y damos el mantenimiento, sin costo para tu empresa."),
+            PAGO,
+        ],
+        maquinas=["vendo821", "amscombo", "hibou52"],
+        msg="Hola, me interesa una máquina vending para una planta o fábrica",
+    ),
+    dict(
+        slug="escuelas", nombre="Escuelas", icono="ti-school",
+        foto="escuelas.jpg", publicar=False,  # pendiente: reglas de alimentos en escuelas (2025)
+        title="Máquinas vending para escuelas y universidades",
+        h1="Máquinas vending para escuelas y universidades",
+        desc="",
+        intro="",
+        razones=[],
+        maquinas=[],
+        msg="Hola, me interesa una máquina vending para una escuela",
+    ),
+    dict(
+        slug="clinicas-y-hospitales", nombre="Clínicas y hospitales", icono="ti-heart-rate-monitor",
+        foto="clinicas.jpg", publicar=True,
+        title="Máquinas vending para hospitales y clínicas",
+        h1="Máquinas vending para hospitales y clínicas",
+        desc="Máquinas vending para hospitales, clínicas y salas de espera en CDMX y Estado de México. Bebidas, snacks y alimentos frescos a cualquier hora. Comodato, renta o venta.",
+        intro="Pacientes, familiares y personal de guardia necesitan dónde comprar algo a cualquier hora. Con una máquina vending en salas de espera o áreas de descanso tienen bebidas, snacks y alimentos frescos disponibles de día y de noche.",
+        razones=[
+            ("ti-clock-24", "Abierta en las guardias", "Servicio las 24 horas para el personal de turnos nocturnos y de fin de semana, y para las familias que esperan."),
+            ("ti-salad", "Opciones frescas", "Máquinas refrigeradas y casilleros Cool Locker para bebidas frías, lácteos y alimentos frescos."),
+            ("ti-adjustments", "Surtido a la medida", "Elegimos contigo los productos que se venden, de acuerdo con lo que tu institución quiere ofrecer."),
+            PAGO,
+        ],
+        maquinas=["coollocker", "hiboupro", "hibou52"],
+        msg="Hola, me interesa una máquina vending para una clínica u hospital",
+    ),
+    dict(
+        slug="gimnasios", nombre="Gimnasios", icono="ti-barbell",
+        foto="gimnasios.jpg", publicar=True,
+        title="Máquinas vending para gimnasios y centros deportivos",
+        h1="Máquinas vending para gimnasios y centros deportivos",
+        desc="Máquinas vending para gimnasios y centros deportivos en CDMX y Estado de México: agua, bebidas frías y snacks antes y después de entrenar. Comodato, renta o venta.",
+        intro="Tus socios llegan con sed y salen con hambre. Una máquina vending les ofrece agua, bebidas frías y snacks justo donde los necesitan, durante todo el horario del gimnasio, sin que tu recepción tenga que vender.",
+        razones=[
+            ("ti-droplet", "Hidratación a la mano", "Agua y bebidas frías siempre disponibles cerca de la zona de entrenamiento."),
+            ("ti-salad", "Opciones frescas", "Con el Cool Locker o una máquina refrigerada puedes ofrecer yogurts, bebidas y alimentos frescos."),
+            ("ti-tools", "Sin operación en comodato", "En comodato nosotros surtimos y damos mantenimiento; tu personal se dedica a atender a tus socios."),
+            PAGO,
+        ],
+        maquinas=["coollocker", "vendo821", "hiboupro"],
+        msg="Hola, me interesa una máquina vending para mi gimnasio",
+    ),
+    dict(
+        slug="hoteles", nombre="Hoteles", icono="ti-building",
+        foto="hoteles.jpg", publicar=True,
+        title="Máquinas vending para hoteles",
+        h1="Máquinas vending para hoteles",
+        desc="Máquinas vending para hoteles en CDMX y Estado de México: bebidas, snacks y alimentos frescos para tus huéspedes las 24 horas. Comodato, renta o venta, con factura.",
+        intro="Tus huéspedes buscan algo de comer o de beber a cualquier hora, incluso cuando el restaurante ya cerró. Una máquina vending en el lobby o en los pasillos les resuelve al momento, sin cargar trabajo a tu personal.",
+        razones=[
+            ("ti-clock-24", "Servicio las 24 horas", "Bebidas y snacks disponibles de día y de noche, sin depender del horario del restaurante."),
+            ("ti-device-desktop", "Buena presentación", "Equipos nuevos con pantalla de 22 o de 39 pulgadas, que lucen bien en el lobby."),
+            ("ti-tools", "Mantenimiento en comodato", "En comodato la limpieza, las reparaciones y el surtido corren por nuestra cuenta."),
+            PAGO,
+        ],
+        maquinas=["coollocker", "amscombo", "hiboupro"],
+        msg="Hola, me interesa una máquina vending para un hotel",
+    ),
+    dict(
+        slug="plazas-comerciales", nombre="Plazas comerciales", icono="ti-shopping-cart",
+        foto="plazas.jpg", publicar=True,
+        title="Máquinas vending para plazas y centros comerciales",
+        h1="Máquinas vending para plazas y centros comerciales",
+        desc="Máquinas vending para plazas y centros comerciales en CDMX y Estado de México. Equipos robustos para alto tráfico, con pago con tarjeta y efectivo. Comodato, renta o venta.",
+        intro="Por los pasillos, estacionamientos y zonas de espera de una plaza pasa mucha gente. Una máquina vending aprovecha ese flujo con bebidas frías y botanas, sin necesidad de un local ni de personal.",
+        razones=[
+            ("ti-arrows-maximize", "Hecha para alto tráfico", "Equipos robustos y de gran capacidad, como la Vendo 821 para bebidas frías."),
+            ("ti-device-desktop", "Impacto visual", "La AMS Combo 39\" llama la atención en pasillos con su pantalla grande."),
+            ("ti-percentage", "Esquemas de comisión", "En espacios con alto flujo de personas podemos evaluar contigo un esquema de comisión sobre las ventas."),
+            PAGO,
+        ],
+        maquinas=["vendo821", "amscombo", "hibou52"],
+        msg="Hola, me interesa una máquina vending para una plaza comercial",
+    ),
+    dict(
+        slug="agencias-automotrices", nombre="Agencias automotrices", icono="ti-car",
+        foto="agencias.jpg", publicar=True,
+        title="Máquinas vending para agencias automotrices",
+        h1="Máquinas vending para agencias automotrices",
+        desc="Máquinas vending para salas de espera de agencias automotrices y talleres de servicio en CDMX y Estado de México. Bebidas y snacks para tus clientes. Comodato, renta o venta.",
+        intro="Mientras su auto está en servicio, tus clientes esperan. Una máquina vending en la sala de espera les ofrece bebidas y snacks, y también le da servicio a tu equipo de ventas y de taller.",
+        razones=[
+            ("ti-car", "Una espera más cómoda", "Bebidas frías y botanas a la mano mientras termina el servicio del auto."),
+            ("ti-device-desktop", "Imagen cuidada", "Equipos nuevos de marcas reconocidas, con buena presentación para tu sala de exhibición."),
+            ("ti-gift", "Sin inversión en comodato", "Instalamos la máquina sin costo, la surtimos y le damos mantenimiento; tú solo aportas el espacio."),
+            PAGO,
+        ],
+        maquinas=["amscombo", "hibou52", "vendo821"],
+        msg="Hola, me interesa una máquina vending para una agencia automotriz",
+    ),
+]
+
+# Preguntas tomadas tal cual de la sección de preguntas frecuentes de index.html
+PREGUNTAS = [
+    ("¿Cuánto cuesta tener una máquina vending?",
+     "Depende de la modalidad. En <strong>comodato</strong> no pagas nada: nosotros ponemos la máquina, la surtimos y le damos mantenimiento; solo necesitas ceder el espacio. En <strong>renta</strong> pagas una mensualidad fija y tu empresa surte la máquina; en <strong>venta</strong> adquieres el equipo. En renta y venta, la instalación se cotiza. Te enviamos una cotización a la medida."),
+    ("¿Quién se encarga del mantenimiento y el surtido?",
+     "Depende de la modalidad. En <strong>comodato</strong>, nosotros: el mantenimiento preventivo, las reparaciones y el reabastecimiento de productos corren por nuestra cuenta. En <strong>renta</strong>, tu empresa surte la máquina y se hace cargo de ella. En <strong>venta</strong>, la máquina es tuya: puedes contratarnos el mantenimiento y el surtido, con costo aparte y con factura."),
+    ("¿Cuánto tiempo tarda la instalación?",
+     "Una vez confirmado el acuerdo, instalamos la máquina en <strong>menos de 48 horas hábiles</strong>. El proceso de instalación en sí tarda aproximadamente 2-3 horas."),
+    ("¿Hay contrato o plazo mínimo forzoso?",
+     "En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones."),
+    ("¿En qué zonas tienen cobertura?",
+     "Actualmente tenemos cobertura en <strong>CDMX y toda el área metropolitana</strong>, incluyendo municipios del Estado de México y zonas conurbadas."),
+]
+
+# ---------------------------------------------------------------- estilos
+CSS_BASE = r"""/* Páginas por sector de vendingsolutions.mx — generado por _fuentes/sectores/generar.py; no editar a mano */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --blue-dark: #0D2472; --blue-mid: #1D4ED8; --blue-light: #3B82F6; --blue-pale: #DBEAFE; --blue-muted: #93C5FD; --green-accent: #22C55E; --text: #111827; --text-muted: #6b7280; --border: rgba(0,0,0,0.09); --bg-soft: #F0F4FF; --radius: 14px; --radius-sm: 8px; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--text); background: white; font-size: 16px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 2px; }
+
+/* NAV */
+nav.top { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 200; box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-logo img { height: 52px; width: auto; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { font-size: 14px; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+.nav-links a:hover { color: var(--blue-mid); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-phone { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--blue-dark); white-space: nowrap; }
+.nav-phone i { color: var(--blue-mid); }
+.nav-cta { background: var(--blue-mid); color: white; padding: 9px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.nav-cta:hover { background: var(--blue-dark); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 24px; color: var(--text); padding: 6px; }
+
+/* HERO DEL SECTOR */
+.s-hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); color: white; padding: 3.5rem 1.5rem; }
+.s-hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; }
+.crumbs { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 1.25rem; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.crumbs li + li::before { content: '›'; margin-right: 6px; color: rgba(255,255,255,0.5); }
+.crumbs a { text-decoration: underline; }
+.s-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); color: #bfdbfe; font-size: 12px; font-weight: 600; letter-spacing: 1px; padding: 6px 14px; border-radius: 99px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.2); }
+.s-hero h1 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+.s-hero .lead { font-size: 17px; color: rgba(255,255,255,0.82); line-height: 1.7; margin-bottom: 1.75rem; }
+.s-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.btn-yellow { background: #fde047; color: var(--blue-dark); padding: 14px 28px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-yellow:hover { box-shadow: 0 8px 24px rgba(253,224,71,0.4); }
+.btn-wa { background: #25D366; color: white; padding: 14px 24px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-wa:hover { opacity: 0.9; }
+.s-trust { display: flex; gap: 0.5rem 1.5rem; flex-wrap: wrap; }
+.s-trust span { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); }
+.s-trust i { color: var(--green-accent); font-size: 16px; }
+.s-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+
+/* SECCIONES */
+.section { padding: 4.5rem 1.5rem; }
+.section-alt { background: var(--bg-soft); }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 2.75rem; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--blue-mid); margin-bottom: 0.75rem; }
+.section-title { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--blue-dark); line-height: 1.2; margin-bottom: 0.75rem; }
+.section-desc { font-size: 16px; color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.7; }
+
+/* RAZONES */
+.reasons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.reason { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+.reason-icon { width: 52px; height: 52px; background: var(--blue-pale); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--blue-mid); margin-bottom: 1rem; }
+.reason h3 { font-size: 16px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.4rem; }
+.reason p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+/* MÁQUINAS RECOMENDADAS */
+.machines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.machine { background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.machine-photo { position: relative; height: 240px; background: #F3F4F6; }
+.machine-photo img { width: 100%; height: 100%; object-fit: contain; padding: 36px 12px 8px; }
+.m-brand { position: absolute; top: 12px; left: 12px; background: var(--blue-dark); color: white; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 99px; letter-spacing: 1px; }
+.m-type { position: absolute; top: 12px; right: 12px; background: white; color: var(--blue-mid); font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--blue-pale); }
+.machine-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.machine-body h3 { font-size: 17px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.4rem; }
+.machine-body p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+.machine-cta { display: flex; gap: 8px; }
+.machine-cta a:first-child { flex: 1; text-align: center; background: var(--blue-mid); color: white; padding: 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; }
+.machine-cta a:first-child:hover { background: var(--blue-dark); }
+.machine-cta .m-wa { background: #25D366; color: white; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 16px; display: flex; align-items: center; }
+.more-link { text-align: center; margin-top: 1.75rem; font-size: 14px; }
+.more-link a { color: var(--blue-mid); font-weight: 700; text-decoration: underline; }
+
+/* MODALIDADES */
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 1000px; margin: 0 auto; }
+.mode { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
+.mode.featured { border: 2px solid var(--blue-mid); }
+.mode-icon { font-size: 26px; color: var(--blue-mid); margin-bottom: 0.75rem; }
+.mode h3 { font-size: 19px; font-weight: 800; color: var(--blue-dark); }
+.mode .sub { font-size: 13px; font-weight: 600; color: var(--blue-mid); margin-bottom: 0.75rem; }
+.mode p { font-size: 14px; color: var(--text-muted); line-height: 1.6; flex: 1; margin-bottom: 1rem; }
+.mode-wa { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; border: 1.5px solid #25D366; color: #15803D; }
+.mode-wa:hover { background: #25D366; color: white; }
+.modes-note { text-align: center; margin-top: 1.5rem; font-size: 14px; color: var(--text-muted); }
+.modes-note a { color: var(--blue-mid); font-weight: 700; text-decoration: underline; }
+
+/* PROCESO */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; counter-reset: paso; }
+.step { text-align: center; padding: 0 0.5rem; }
+.step-num { width: 60px; height: 60px; border-radius: 50%; background: var(--blue-mid); color: white; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.step h3 { font-size: 15px; font-weight: 700; color: var(--blue-dark); margin-bottom: 0.3rem; }
+.step p { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+
+/* CLIENTES */
+.clients-line { max-width: 780px; margin: 0 auto; text-align: center; font-size: 16px; color: var(--text-muted); line-height: 1.7; }
+.clients-line strong { color: var(--blue-dark); }
+.clients-line a { color: var(--blue-mid); font-weight: 700; text-decoration: underline; }
+
+/* PREGUNTAS */
+.faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq details { background: white; border: 1px solid var(--border); border-radius: var(--radius); }
+.faq summary { padding: 1.15rem 1.5rem; font-size: 15px; font-weight: 700; color: var(--blue-dark); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary i { font-size: 18px; color: var(--blue-mid); transition: transform 0.3s; flex-shrink: 0; }
+.faq details[open] summary i { transform: rotate(45deg); }
+.faq details p { font-size: 14px; color: var(--text-muted); line-height: 1.7; padding: 0 1.5rem 1.25rem; }
+
+/* CONTACTO */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; }
+.contact-left h2 { font-size: 30px; font-weight: 800; color: var(--blue-dark); margin-bottom: 1rem; line-height: 1.2; }
+.contact-left > p { font-size: 15px; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.7; }
+.contact-items { display: flex; flex-direction: column; gap: 1.1rem; }
+.contact-item { display: flex; align-items: center; gap: 14px; }
+.ci-icon { width: 46px; height: 46px; background: var(--blue-pale); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--blue-mid); flex-shrink: 0; }
+.ci-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.ci-value { font-size: 15px; font-weight: 700; color: var(--blue-dark); }
+.ci-value a { color: var(--blue-mid); }
+.form-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 2.25rem; box-shadow: 0 4px 24px rgba(13,36,114,0.06); }
+.form-card h3 { font-size: 21px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.3rem; }
+.form-card .form-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; color: var(--text); background: var(--bg-soft); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--blue-mid); background: white; }
+.form-group textarea { resize: vertical; min-height: 96px; }
+.btn-submit { width: 100%; background: var(--blue-mid); color: white; border: none; padding: 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-submit:hover { background: var(--blue-dark); }
+.form-legal { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px; }
+.form-legal a { color: var(--blue-mid); text-decoration: underline; }
+.form-status { display: none; font-size: 14px; line-height: 1.5; padding: 12px 14px; border-radius: var(--radius-sm); margin-top: 10px; }
+.form-status.ok { display: block; background: #DCFCE7; color: #14532D; }
+.form-status.error { display: block; background: #FEE2E2; color: #7F1D1D; }
+
+/* OTROS SECTORES */
+.others { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.others a { display: inline-flex; align-items: center; gap: 8px; background: white; border: 1px solid var(--border); border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 600; color: var(--blue-dark); }
+.others a:hover { border-color: var(--blue-mid); color: var(--blue-mid); }
+.others i { color: var(--blue-mid); }
+
+/* CTA */
+.cta { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); padding: 4rem 1.5rem; text-align: center; color: white; }
+.cta h2 { font-size: clamp(22px, 3vw, 34px); font-weight: 800; margin-bottom: 0.75rem; }
+.cta p { font-size: 16px; color: rgba(255,255,255,0.78); margin-bottom: 2rem; }
+.cta .s-btns { justify-content: center; margin-bottom: 0; }
+.btn-ghost { border: 2px solid rgba(255,255,255,0.4); color: white; padding: 12px 24px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.btn-ghost:hover { border-color: white; }
+
+/* FOOTER */
+footer { background: #060e2e; color: rgba(255,255,255,0.55); padding: 3.5rem 2rem 2rem; }
+.footer-top { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+.footer-logo { display: inline-block; background: white; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 1rem; }
+.footer-logo img { height: 52px; width: auto; }
+.footer-desc { font-size: 14px; line-height: 1.7; max-width: 280px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 1.1rem; letter-spacing: 0.5px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-col ul a { font-size: 14px; }
+.footer-col ul a:hover { color: white; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 13px; }
+
+/* WHATSAPP FLOTANTE */
+.wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 400; background: #25D366; color: white; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+.wa-float:hover { transform: scale(1.08); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+"""
+
+CSS_RESPONSIVE = r"""
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .reasons { grid-template-columns: repeat(2, 1fr); }
+  .nav-phone { display: none; }
+}
+@media (max-width: 900px) {
+  .s-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .s-photo { max-width: 520px; }
+  .machines { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+  .modes { grid-template-columns: 1fr; max-width: 460px; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0,0,0,0.08); padding: 0.5rem 1.5rem 1rem; }
+  .nav-links.open a { display: block; padding: 12px 0; font-size: 16px; border-bottom: 1px solid var(--border); }
+  .hamburger { display: block; }
+  .nav-cta { display: none; }
+}
+@media (max-width: 640px) {
+  .nav-inner { height: 60px; }
+  .nav-logo img { height: 42px; }
+  .s-hero { padding: 2rem 1.25rem 2.5rem; }
+  .s-hero .lead { font-size: 15.5px; margin-bottom: 1.25rem; }
+  .s-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s-btns a { padding: 14px 10px; font-size: 14.5px; }
+  .reasons { grid-template-columns: 1fr; }
+  .section { padding: 3.5rem 1.25rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 1.5rem; }
+  .footer-top { grid-template-columns: 1fr; }
+  .cta .s-btns { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  footer { padding-bottom: 6rem; }
+}
+"""
+
+
+def iconos_desde_index() -> str:
+    idx = (RAIZ / "index.html").read_text(encoding="utf-8")
+    base = re.search(r"^\s*\.ti \{.*\}$", idx, re.M).group(0).strip()
+    reglas = [r.strip() for r in re.findall(r"^\s*\.ti-[a-z0-9-]+\{--ti:.*\}$", idx, re.M)]
+    assert reglas, "no encontré los íconos en index.html"
+    return "\n/* ÍCONOS: Tabler Icons v3.48.0 (licencia MIT, tabler.io/icons), copiados de index.html */\n" + base + "\n" + "\n".join(reglas) + "\n"
+
+
+# ---------------------------------------------------------------- plantilla
+def nav() -> str:
+    return f"""<nav class="top" aria-label="Principal">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="Vending Solutions México — inicio">
+      <img src="/img/logo-sm.webp" alt="Vending Solutions México" width="144" height="52" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/#maquinas">Máquinas</a></li>
+      <li><a href="/#modalidades">Modalidades</a></li>
+      <li><a href="/#sectores">Sectores</a></li>
+      <li><a href="/#clientes">Clientes</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+525580387757" class="nav-phone"><i class="ti ti-phone-call"></i> {TEL}</a>
+      <a href="#contacto" class="nav-cta">Cotización gratis</a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>"""
+
+
+def footer(publicados) -> str:
+    sect = "\n".join(f'        <li><a href="/sectores/{s["slug"]}/">{e(s["nombre"])}</a></li>' for s in publicados)
+    return f"""<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo"><img src="/img/logo-sm.webp" alt="Vending Solutions México" width="144" height="52" loading="lazy" /></div>
+      <p class="footer-desc">Distribuidores de máquinas vending de botana mixta y refrigerada para negocios y corporativos en CDMX y área metropolitana.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#maquinas">Máquinas</a></li>
+        <li><a href="/#modalidades">Modalidades</a></li>
+        <li><a href="/#clientes">Clientes</a></li>
+        <li><a href="/#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sectores</h4>
+      <ul>
+{sect}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:+525580387757">{TEL}</a></li>
+        <li><a href="mailto:alvaroe@vendingsolutions.mx">alvaroe@vendingsolutions.mx</a></li>
+        <li><a href="https://wa.me/525580387757" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="#contacto">Cotización gratis</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vending Solutions México · Todos los derechos reservados</span>
+    <span><a href="/aviso-de-privacidad.html" style="text-decoration:underline">Aviso de Privacidad</a> · CDMX y área metropolitana</span>
+  </div>
+</footer>"""
+
+
+SCRIPT = """<script>
+  // Menú en celular
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menuBtn.innerHTML = open ? '<i class="ti ti-x"></i>' : '<i class="ti ti-menu-2"></i>';
+  }
+  menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Formulario: envío sin salir de la página y mensaje en español
+  document.querySelectorAll('.js-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.form-status');
+      const btn = form.querySelector('button[type="submit"]');
+      const btnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Enviando…';
+      status.className = 'form-status';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.textContent = '¡Gracias! Recibimos tu mensaje y te contactaremos muy pronto.';
+        status.classList.add('ok');
+      } catch (err) {
+        status.innerHTML = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por <a href="https://wa.me/525580387757" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a>.';
+        status.classList.add('error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = btnHtml;
+      }
+    });
+  });
+</script>"""
+
+
+def pagina(s, publicados) -> str:
+    url = f"{SITIO}/sectores/{s['slug']}/"
+    nombre = s["nombre"]
+    title = f"{s['title']} | Vending Solutions México"
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": s["h1"],
+                "serviceType": "Máquinas vending",
+                "description": s["desc"],
+                "url": url,
+                "areaServed": ["Ciudad de México", "Estado de México"],
+                "provider": {
+                    "@type": "LocalBusiness",
+                    "name": "Vending Solutions México",
+                    "url": f"{SITIO}/",
+                    "telephone": TEL,
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITIO}/"},
+                    {"@type": "ListItem", "position": 2, "name": nombre, "item": url},
+                ],
+            },
+        ],
+    }
+    ld_txt = "\n".join("  " + l for l in json.dumps(ld, ensure_ascii=False, indent=2).split("\n"))
+
+    razones = "\n".join(
+        f"""      <div class="reason">
+        <div class="reason-icon"><i class="ti {ic}"></i></div>
+        <h3>{e(t)}</h3>
+        <p>{e(p)}</p>
+      </div>""" for ic, t, p in s["razones"])
+
+    maqs = []
+    for k in s["maquinas"]:
+        img, nom, marca, tipo, txt = MAQUINAS[k]
+        limpio = nom.replace('"', "")
+        maqs.append(f"""      <div class="machine">
+        <div class="machine-photo">
+          <img src="/img/{img}" alt="Máquina {e(limpio)}" width="700" height="700" loading="lazy" />
+          <span class="m-brand">{marca}</span><span class="m-type">{tipo}</span>
+        </div>
+        <div class="machine-body">
+          <h3>{e(nom)}</h3>
+          <p>{e(txt)}</p>
+          <div class="machine-cta">
+            <a href="#contacto">Solicitar cotización</a>
+            <a href="{wa('Hola, me interesa la máquina ' + limpio + ' para ' + nombre.lower())}" target="_blank" rel="noopener" class="m-wa" aria-label="Preguntar por WhatsApp por la {e(limpio)}"><i class="ti ti-brand-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>""")
+    maqs = "\n".join(maqs)
+
+    preguntas = "\n".join(
+        f"""      <details>
+        <summary>{e(q)} <i class="ti ti-plus" aria-hidden="true"></i></summary>
+        <p>{a}</p>
+      </details>""" for q, a in PREGUNTAS)
+
+    otros = "\n".join(
+        f'      <a href="/sectores/{o["slug"]}/"><i class="ti {o["icono"]}"></i> {e(o["nombre"])}</a>'
+        for o in publicados if o["slug"] != s["slug"])
+
+    m = s["msg"]
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(s['desc'])}" />
+  <link rel="canonical" href="{url}" />
+  <meta name="theme-color" content="#0D2472" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+
+  <!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Vending Solutions México" />
+  <meta property="og:title" content="{e(s['h1'])} — Vending Solutions México" />
+  <meta property="og:description" content="{e(s['desc'])}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{SITIO}/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos para Google: servicio por sector y ruta de navegación -->
+  <script type="application/ld+json">
+{ld_txt}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/sectores.css" />
+</head>
+<body>
+
+{nav()}
+
+<header class="s-hero">
+  <div class="s-hero-inner">
+    <div>
+      <nav class="crumbs" aria-label="Ruta de navegación">
+        <ol><li><a href="/">Inicio</a></li><li><a href="/#sectores">Sectores</a></li><li aria-current="page">{e(nombre)}</li></ol>
+      </nav>
+      <div class="s-badge"><i class="ti ti-map-pin"></i> CDMX y Estado de México</div>
+      <h1>{e(s['h1'])}</h1>
+      <p class="lead">{e(s['intro'])}</p>
+      <div class="s-btns">
+        <a href="#contacto" class="btn-yellow">Cotizar gratis</a>
+        <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+      </div>
+      <div class="s-trust">
+        <span><i class="ti ti-check"></i> Comodato sin inversión</span>
+        <span><i class="ti ti-check"></i> Renta y venta con factura</span>
+        <span><i class="ti ti-check"></i> Instalación en menos de 48 h hábiles</span>
+      </div>
+    </div>
+    <div class="s-photo">
+      <img src="/img/sectores/{s['foto']}" alt="{e(nombre)}" width="600" height="400" />
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{e(nombre.upper())}</p>
+      <h2 class="section-title">¿Por qué una máquina vending en tu espacio?</h2>
+    </div>
+    <div class="reasons">
+{razones}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">MÁQUINAS RECOMENDADAS</p>
+      <h2 class="section-title">Los equipos que mejor funcionan aquí</h2>
+      <p class="section-desc">Equipos nuevos de Hibou, AMS, Jofemar, IMP y Vendo. Te ayudamos a elegir el modelo según tu espacio y tu gente.</p>
+    </div>
+    <div class="machines">
+{maqs}
+    </div>
+    <p class="more-link"><a href="/#maquinas">Ver el catálogo completo</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">MODALIDADES</p>
+      <h2 class="section-title">Elige cómo quieres tu máquina</h2>
+    </div>
+    <div class="modes">
+      <div class="mode featured">
+        <i class="ti ti-gift mode-icon"></i>
+        <h3>Comodato</h3>
+        <p class="sub">Sin inversión</p>
+        <p>Instalamos la máquina sin costo; nosotros la surtimos y le damos mantenimiento. Tú solo aportas el espacio. Sin contrato forzoso.</p>
+        <a href="{wa('Hola, me interesa una máquina vending en comodato para ' + nombre.lower())}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
+      </div>
+      <div class="mode">
+        <i class="ti ti-calendar-repeat mode-icon"></i>
+        <h3>Renta</h3>
+        <p class="sub">Pago mensual fijo</p>
+        <p>Rentas el equipo y tu empresa lo opera: lo surtes y decides qué productos ofrecer y a qué precio. Sin contrato forzoso.</p>
+        <a href="{wa('Hola, quiero cotizar la renta de una máquina vending para ' + nombre.lower())}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
+      </div>
+      <div class="mode">
+        <i class="ti ti-shopping-bag mode-icon"></i>
+        <h3>Venta</h3>
+        <p class="sub">Equipo propio</p>
+        <p>Compras la máquina nueva. Si lo necesitas, te damos el mantenimiento y el surtido con costo aparte.</p>
+        <a href="{wa('Hola, quiero cotizar la compra de una máquina vending para ' + nombre.lower())}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
+      </div>
+    </div>
+    <p class="modes-note">En las tres: instalación en menos de 48 horas hábiles y factura CFDI. <a href="/#modalidades">Compara las modalidades</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">CÓMO FUNCIONA</p>
+      <h2 class="section-title">Instalado en 4 pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Nos contactas</h3><p>Cuéntanos el tamaño de tu espacio y cuántas personas lo usan.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Cotización</h3><p>Propuesta personalizada sin compromiso en menos de 24 hrs.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Instalación</h3><p>Instalamos la máquina en menos de 48 horas hábiles; en comodato, también la surtimos.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>¡Listo!</h3><p>Tu gente disfruta los productos. En comodato, nosotros gestionamos todo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="clients-line"><strong>Más de 50 clientes en CDMX</strong> ya tienen nuestras máquinas, entre ellos El Palacio de Hierro, WolfSellers y el Club de Golf La Hacienda. <a href="/#clientes">Conoce a nuestros clientes</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+      <h2 class="section-title">Lo que más nos preguntan</h2>
+    </div>
+    <div class="faq">
+{preguntas}
+    </div>
+    <p class="more-link"><a href="/#faq">Ver todas las preguntas</a></p>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="eyebrow">CONTACTO</p>
+        <h2>Cotiza tu máquina vending para {e(nombre.lower())}</h2>
+        <p>Déjanos tus datos y te enviamos una propuesta a la medida, sin compromiso. También puedes escribirnos por WhatsApp.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-phone"></i></div><div><p class="ci-label">Teléfono</p><p class="ci-value"><a href="tel:+525580387757">{TEL}</a></p></div></div>
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-brand-whatsapp"></i></div><div><p class="ci-label">WhatsApp</p><p class="ci-value"><a href="{wa(m)}" target="_blank" rel="noopener">{TEL}</a></p></div></div>
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-mail"></i></div><div><p class="ci-label">Correo</p><p class="ci-value"><a href="mailto:alvaroe@vendingsolutions.mx">alvaroe@vendingsolutions.mx</a></p></div></div>
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-map-pin"></i></div><div><p class="ci-label">Cobertura</p><p class="ci-value">CDMX y área metropolitana</p></div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Solicita tu cotización</h3>
+        <p class="form-sub">Te respondemos a la brevedad.</p>
+        <form class="js-form" action="{FORM}" method="POST">
+          <input type="hidden" name="_subject" value="Nueva cotización desde vendingsolutions.mx (sector: {e(nombre)})" />
+          <input type="hidden" name="sector" value="{e(nombre)}" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+          <div class="form-row">
+            <div class="form-group"><label for="c-nombre">Nombre</label><input id="c-nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
+            <div class="form-group"><label for="c-empresa">Empresa</label><input id="c-empresa" type="text" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="c-email">Correo electrónico</label><input id="c-email" type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" required /></div>
+            <div class="form-group"><label for="c-telefono">Teléfono</label><input id="c-telefono" type="tel" name="telefono" placeholder="+52 55 0000 0000" autocomplete="tel" /></div>
+          </div>
+          <div class="form-group"><label for="c-modalidad">Modalidad de interés</label>
+            <select id="c-modalidad" name="modalidad">
+              <option value="">Selecciona una opción</option>
+              <option>Comodato</option><option>Renta</option><option>Venta</option>
+              <option>Esquema de comisión</option><option>Aún no lo sé</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" placeholder="Cuéntanos sobre tu espacio y qué necesitas..."></textarea></div>
+          <button type="submit" class="btn-submit"><i class="ti ti-send"></i> Enviar cotización</button>
+          <p class="form-legal">Al enviar este formulario aceptas nuestro <a href="/aviso-de-privacidad.html">Aviso de Privacidad</a>.</p>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">OTROS SECTORES</p>
+      <h2 class="section-title">También atendemos</h2>
+    </div>
+    <div class="others">
+{otros}
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>¿Listo para tener tu máquina vending?</h2>
+  <p>En comodato: instalación gratuita en menos de 48 horas hábiles, sin contrato forzoso y sin inversión.</p>
+  <div class="s-btns">
+    <a href="#contacto" class="btn-yellow">Solicitar cotización gratis</a>
+    <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+    <a href="tel:+525580387757" class="btn-ghost"><i class="ti ti-phone"></i> Llamar ahora</a>
+  </div>
+</div>
+</main>
+
+{footer(publicados)}
+
+<a href="{wa(m)}" target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+
+{SCRIPT}
+
+</body>
+</html>
+"""
+
+
+def main():
+    publicados = [s for s in SECTORES if s["publicar"]]
+    (RAIZ / "css").mkdir(exist_ok=True)
+    (RAIZ / "css" / "sectores.css").write_text(CSS_BASE + iconos_desde_index() + CSS_RESPONSIVE, encoding="utf-8")
+    for s in publicados:
+        d = RAIZ / "sectores" / s["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(pagina(s, publicados), encoding="utf-8")
+        print("ok", f"sectores/{s['slug']}/index.html")
+
+
+if __name__ == "__main__":
+    main()

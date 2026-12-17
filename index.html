@@ -41,6 +41,88 @@
   }
   </script>
 
+  <!-- Preguntas frecuentes para Google (mismo texto que la sección de la página) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cuánto cuesta tener una máquina vending?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende de la modalidad. En comodato no pagas nada: nosotros ponemos la máquina, la surtimos y le damos mantenimiento; solo necesitas ceder el espacio. En renta pagas una mensualidad fija y tu empresa surte la máquina; en venta adquieres el equipo. En renta y venta, la instalación se cotiza. Te enviamos una cotización a la medida."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Emiten factura?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Emitimos factura electrónica (CFDI) por la renta, la venta de equipo y los servicios que contrates con nosotros."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Manejan esquemas de comisión?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En casos especiales, como empresas o espacios con alto flujo de personas, podemos ofrecer un esquema de comisión sobre las ventas. Cuéntanos sobre tu espacio y lo evaluamos contigo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hay contrato o plazo mínimo forzoso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Quién se encarga del mantenimiento y el surtido?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depende de la modalidad. En comodato, nosotros: el mantenimiento preventivo, las reparaciones y el reabastecimiento de productos corren por nuestra cuenta. En renta, tu empresa surte la máquina y se hace cargo de ella. En venta, la máquina es tuya: puedes contratarnos el mantenimiento y el surtido, con costo aparte y con factura."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuánto tiempo tarda la instalación?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Una vez confirmado el acuerdo, instalamos la máquina en menos de 48 horas hábiles. El proceso de instalación en sí tarda aproximadamente 2-3 horas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué productos ofrece la máquina?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ofrecemos una amplia variedad: papas, dulces, galletas, barras de cereal, bebidas frías, jugos, agua, yogurts y más. El surtido puede adaptarse a las preferencias de tu equipo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué formas de pago aceptan las máquinas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nuestras máquinas aceptan efectivo y tarjeta de crédito o débito, así tus colaboradores pueden comprar sin necesidad de traer cambio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿En qué zonas tienen cobertura?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Actualmente tenemos cobertura en CDMX y toda el área metropolitana, incluyendo municipios del Estado de México y zonas conurbadas."
+        }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -246,6 +328,8 @@
     .plan-cta { display: block; text-align: center; padding: 11px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; border: 1.5px solid var(--blue-mid); color: var(--blue-mid); transition: background 0.2s, color 0.2s; }
     .plan-cta:hover, .plan-card.featured .plan-cta { background: var(--blue-mid); color: white; }
     .plan-card.featured .plan-cta:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .plan-wa { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; padding: 10px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; border: 1.5px solid #25D366; color: #15803D; transition: background 0.2s, color 0.2s; }
+    .plan-wa:hover { background: #25D366; color: white; }
     .plans-note { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; background: white; border: 1px dashed var(--blue-muted); border-radius: var(--radius); padding: 1.1rem 1.5rem; font-size: 14px; color: var(--text-muted); }
     .plans-note i { font-size: 22px; color: var(--blue-mid); }
     .plans-download { text-align: center; margin-top: 2rem; font-size: 14px; color: var(--text-muted); }
@@ -296,17 +380,21 @@
     .sector-photo { height: 130px; overflow: hidden; }
     .sector-photo img { width: 100%; height: 100%; object-fit: cover; }
     .sector-body { padding: 1rem; }
-    .sector-body i { font-size: 20px; color: var(--blue-mid); margin-bottom: 6px; display: block; }
+    .sector-body > i { font-size: 20px; color: var(--blue-mid); margin-bottom: 6px; display: block; }
+    .sector-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--blue-mid); }
+    a.sector-card:hover h3 { color: var(--blue-mid); }
     .sector-body h3 { font-size: 14px; font-weight: 700; color: var(--blue-dark); }
 
     /* FAQ */
     .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .faq-item { background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .faq-question { padding: 1.25rem 1.5rem; font-size: 15px; font-weight: 700; color: var(--blue-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; }
+    .faq-h { font-size: inherit; margin: 0; }
+    .faq-question { width: 100%; background: none; border: 0; font-family: inherit; text-align: left; padding: 1.25rem 1.5rem; font-size: 15px; font-weight: 700; color: var(--blue-dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; }
+    .faq-question:focus-visible { outline: 3px solid var(--blue-light); outline-offset: -3px; border-radius: var(--radius); }
     .faq-question i { font-size: 18px; color: var(--blue-mid); transition: transform 0.3s; flex-shrink: 0; }
-    .faq-answer { font-size: 14px; color: var(--text-muted); line-height: 1.7; padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s; }
+    .faq-answer { font-size: 14px; color: var(--text-muted); line-height: 1.7; padding: 0 1.5rem; max-height: 0; overflow: hidden; visibility: hidden; transition: max-height 0.35s ease, padding 0.3s, visibility 0.35s; }
     .faq-item.open .faq-question i { transform: rotate(45deg); }
-    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.5rem 1.25rem; }
+    .faq-item.open .faq-answer { max-height: 600px; padding: 0 1.5rem 1.25rem; visibility: visible; }
 
     /* CTA BANNER */
     .cta-section { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
@@ -351,7 +439,7 @@
 
     /* FOOTER */
     footer { background: #060e2e; color: rgba(255,255,255,0.5); padding: 4rem 2rem 2rem; }
-    .footer-top { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
+    .footer-top { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr 1fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2rem; }
     .footer-logo { display: inline-block; background: white; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 1rem; }
     .footer-logo img { height: 52px; width: auto; }
     .footer-desc { font-size: 14px; line-height: 1.7; max-width: 280px; }
@@ -646,7 +734,7 @@
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
-            <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="btn-catalog-wa"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20Hibou%2052%20Mixta" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la Hibou 52 Mixta"><i class="ti ti-brand-whatsapp"></i></a>
           </div>
         </div>
       </div>
@@ -668,7 +756,7 @@
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
-            <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="btn-catalog-wa"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20Hibou%20Pro%20Refrigerada" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la Hibou Pro Refrigerada"><i class="ti ti-brand-whatsapp"></i></a>
           </div>
         </div>
       </div>
@@ -690,7 +778,7 @@
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
-            <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="btn-catalog-wa"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20AMS%20Combo%2039" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la AMS Combo 39"><i class="ti ti-brand-whatsapp"></i></a>
           </div>
         </div>
       </div>
@@ -712,7 +800,7 @@
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
-            <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="btn-catalog-wa"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20Jofemar%20Vision%20Plus" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la Jofemar Vision Plus"><i class="ti ti-brand-whatsapp"></i></a>
           </div>
         </div>
       </div>
@@ -734,7 +822,7 @@
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
-            <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="btn-catalog-wa"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20Cool%20Locker" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la Cool Locker"><i class="ti ti-brand-whatsapp"></i></a>
           </div>
         </div>
       </div>
@@ -756,7 +844,7 @@
           </div>
           <div class="catalog-cta">
             <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
-            <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="btn-catalog-wa"><i class="ti ti-brand-whatsapp"></i></a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20Vendo%20821%20Refresh" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la Vendo 821 Refresh"><i class="ti ti-brand-whatsapp"></i></a>
           </div>
         </div>
       </div>
@@ -795,6 +883,7 @@
           <li><i class="ti ti-check"></i> Ideal para oficinas y plantas con flujo constante</li>
         </ul>
         <a href="#contacto" class="plan-cta" data-modalidad="Comodato">Solicitar comodato</a>
+        <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20una%20máquina%20vending%20en%20comodato" target="_blank" rel="noopener" class="plan-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
       </div>
       <div class="plan-card">
         <div class="plan-icon"><i class="ti ti-calendar-repeat"></i></div>
@@ -807,6 +896,7 @@
           <li><i class="ti ti-check"></i> Asesoría de nuestro equipo</li>
         </ul>
         <a href="#contacto" class="plan-cta" data-modalidad="Renta">Cotizar renta</a>
+        <a href="https://wa.me/525580387757?text=Hola,%20quiero%20cotizar%20la%20renta%20de%20una%20máquina%20vending" target="_blank" rel="noopener" class="plan-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
       </div>
       <div class="plan-card">
         <div class="plan-icon"><i class="ti ti-shopping-bag"></i></div>
@@ -819,6 +909,7 @@
           <li><i class="ti ti-check"></i> Factura CFDI</li>
         </ul>
         <a href="#contacto" class="plan-cta" data-modalidad="Venta">Cotizar compra</a>
+        <a href="https://wa.me/525580387757?text=Hola,%20quiero%20cotizar%20la%20compra%20de%20una%20máquina%20vending" target="_blank" rel="noopener" class="plan-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
       </div>
     </div>
 
@@ -967,38 +1058,38 @@
       <p class="section-desc">Atendemos todo tipo de negocios e instituciones en CDMX y área metropolitana.</p>
     </div>
     <div class="sectors-grid">
-      <div class="sector-card">
+      <a class="sector-card" href="sectores/corporativos/">
         <div class="sector-photo"><img src="img/sectores/corporativos.jpg" alt="Corporativos" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-building-skyscraper"></i><h3>Corporativos</h3></div>
-      </div>
-      <div class="sector-card">
+        <div class="sector-body"><i class="ti ti-building-skyscraper"></i><h3>Corporativos</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
+      <a class="sector-card" href="sectores/fabricas/">
         <div class="sector-photo"><img src="img/sectores/fabricas.jpg" alt="Fábricas y plantas" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-building-factory-2"></i><h3>Fábricas y plantas</h3></div>
-      </div>
+        <div class="sector-body"><i class="ti ti-building-factory-2"></i><h3>Fábricas y plantas</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
       <div class="sector-card">
         <div class="sector-photo"><img src="img/sectores/escuelas.jpg" alt="Escuelas" width="600" height="400" loading="lazy" /></div>
         <div class="sector-body"><i class="ti ti-school"></i><h3>Escuelas</h3></div>
       </div>
-      <div class="sector-card">
+      <a class="sector-card" href="sectores/clinicas-y-hospitales/">
         <div class="sector-photo"><img src="img/sectores/clinicas.jpg" alt="Clínicas y hospitales" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-heart-rate-monitor"></i><h3>Clínicas y hospitales</h3></div>
-      </div>
-      <div class="sector-card">
+        <div class="sector-body"><i class="ti ti-heart-rate-monitor"></i><h3>Clínicas y hospitales</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
+      <a class="sector-card" href="sectores/gimnasios/">
         <div class="sector-photo"><img src="img/sectores/gimnasios.jpg" alt="Gimnasios" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-barbell"></i><h3>Gimnasios</h3></div>
-      </div>
-      <div class="sector-card">
+        <div class="sector-body"><i class="ti ti-barbell"></i><h3>Gimnasios</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
+      <a class="sector-card" href="sectores/hoteles/">
         <div class="sector-photo"><img src="img/sectores/hoteles.jpg" alt="Hoteles" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-building"></i><h3>Hoteles</h3></div>
-      </div>
-      <div class="sector-card">
+        <div class="sector-body"><i class="ti ti-building"></i><h3>Hoteles</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
+      <a class="sector-card" href="sectores/plazas-comerciales/">
         <div class="sector-photo"><img src="img/sectores/plazas.jpg" alt="Plazas comerciales" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-shopping-cart"></i><h3>Plazas comerciales</h3></div>
-      </div>
-      <div class="sector-card">
+        <div class="sector-body"><i class="ti ti-shopping-cart"></i><h3>Plazas comerciales</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
+      <a class="sector-card" href="sectores/agencias-automotrices/">
         <div class="sector-photo"><img src="img/sectores/agencias.jpg" alt="Agencias automotrices" width="600" height="400" loading="lazy" /></div>
-        <div class="sector-body"><i class="ti ti-car"></i><h3>Agencias automotrices</h3></div>
-      </div>
+        <div class="sector-body"><i class="ti ti-car"></i><h3>Agencias automotrices</h3><span class="sector-more">Ver más <i class="ti ti-arrow-right"></i></span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -1050,40 +1141,40 @@
     </div>
     <div class="faq-list">
       <div class="faq-item open">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Cuánto cuesta tener una máquina vending? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Depende de la modalidad. En <strong>comodato</strong> no pagas nada: nosotros ponemos la máquina, la surtimos y le damos mantenimiento; solo necesitas ceder el espacio. En <strong>renta</strong> pagas una mensualidad fija y tu empresa surte la máquina; en <strong>venta</strong> adquieres el equipo. En renta y venta, la instalación se cotiza. Te enviamos una cotización a la medida.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">¿Cuánto cuesta tener una máquina vending? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">Depende de la modalidad. En <strong>comodato</strong> no pagas nada: nosotros ponemos la máquina, la surtimos y le damos mantenimiento; solo necesitas ceder el espacio. En <strong>renta</strong> pagas una mensualidad fija y tu empresa surte la máquina; en <strong>venta</strong> adquieres el equipo. En renta y venta, la instalación se cotiza. Te enviamos una cotización a la medida.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Emiten factura? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Sí. Emitimos <strong>factura electrónica (CFDI)</strong> por la renta, la venta de equipo y los servicios que contrates con nosotros.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">¿Emiten factura? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">Sí. Emitimos <strong>factura electrónica (CFDI)</strong> por la renta, la venta de equipo y los servicios que contrates con nosotros.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Manejan esquemas de comisión? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">En casos especiales, como empresas o espacios con alto flujo de personas, podemos ofrecer un esquema de comisión sobre las ventas. Cuéntanos sobre tu espacio y lo evaluamos contigo.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">¿Manejan esquemas de comisión? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">En casos especiales, como empresas o espacios con alto flujo de personas, podemos ofrecer un esquema de comisión sobre las ventas. Cuéntanos sobre tu espacio y lo evaluamos contigo.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Hay contrato o plazo mínimo forzoso? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">¿Hay contrato o plazo mínimo forzoso? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Quién se encarga del mantenimiento y el surtido? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Depende de la modalidad. En <strong>comodato</strong>, nosotros: el mantenimiento preventivo, las reparaciones y el reabastecimiento de productos corren por nuestra cuenta. En <strong>renta</strong>, tu empresa surte la máquina y se hace cargo de ella. En <strong>venta</strong>, la máquina es tuya: puedes contratarnos el mantenimiento y el surtido, con costo aparte y con factura.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">¿Quién se encarga del mantenimiento y el surtido? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5">Depende de la modalidad. En <strong>comodato</strong>, nosotros: el mantenimiento preventivo, las reparaciones y el reabastecimiento de productos corren por nuestra cuenta. En <strong>renta</strong>, tu empresa surte la máquina y se hace cargo de ella. En <strong>venta</strong>, la máquina es tuya: puedes contratarnos el mantenimiento y el surtido, con costo aparte y con factura.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Cuánto tiempo tarda la instalación? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Una vez confirmado el acuerdo, instalamos la máquina en <strong>menos de 48 horas hábiles</strong>. El proceso de instalación en sí tarda aproximadamente 2-3 horas.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">¿Cuánto tiempo tarda la instalación? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6">Una vez confirmado el acuerdo, instalamos la máquina en <strong>menos de 48 horas hábiles</strong>. El proceso de instalación en sí tarda aproximadamente 2-3 horas.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Qué productos ofrece la máquina? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Ofrecemos una amplia variedad: papas, dulces, galletas, barras de cereal, bebidas frías, jugos, agua, yogurts y más. El surtido puede adaptarse a las preferencias de tu equipo.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">¿Qué productos ofrece la máquina? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7">Ofrecemos una amplia variedad: papas, dulces, galletas, barras de cereal, bebidas frías, jugos, agua, yogurts y más. El surtido puede adaptarse a las preferencias de tu equipo.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿Qué formas de pago aceptan las máquinas? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Nuestras máquinas aceptan <strong>efectivo y tarjeta de crédito o débito</strong>, así tus colaboradores pueden comprar sin necesidad de traer cambio.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">¿Qué formas de pago aceptan las máquinas? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a8" role="region" aria-labelledby="faq-q8">Nuestras máquinas aceptan <strong>efectivo y tarjeta de crédito o débito</strong>, así tus colaboradores pueden comprar sin necesidad de traer cambio.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">¿En qué zonas tienen cobertura? <i class="ti ti-plus"></i></div>
-        <div class="faq-answer">Actualmente tenemos cobertura en <strong>CDMX y toda el área metropolitana</strong>, incluyendo municipios del Estado de México y zonas conurbadas.</div>
+        <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q9" aria-expanded="false" aria-controls="faq-a9">¿En qué zonas tienen cobertura? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
+        <div class="faq-answer" id="faq-a9" role="region" aria-labelledby="faq-q9">Actualmente tenemos cobertura en <strong>CDMX y toda el área metropolitana</strong>, incluyendo municipios del Estado de México y zonas conurbadas.</div>
       </div>
     </div>
   </div>
@@ -1207,6 +1298,18 @@
       </ul>
     </div>
     <div class="footer-col">
+      <h4>Sectores</h4>
+      <ul>
+        <li><a href="sectores/corporativos/">Corporativos</a></li>
+        <li><a href="sectores/fabricas/">Fábricas y plantas</a></li>
+        <li><a href="sectores/clinicas-y-hospitales/">Clínicas y hospitales</a></li>
+        <li><a href="sectores/gimnasios/">Gimnasios</a></li>
+        <li><a href="sectores/hoteles/">Hoteles</a></li>
+        <li><a href="sectores/plazas-comerciales/">Plazas comerciales</a></li>
+        <li><a href="sectores/agencias-automotrices/">Agencias automotrices</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
       <h4>Contacto</h4>
       <ul>
         <li><a href="tel:+525580387757">+52 55 8038 7757</a></li>
@@ -1237,13 +1340,18 @@
 </a>
 
 <script>
-  // FAQ toggle
-  function toggleFaq(el) {
-    const item = el.parentElement;
-    const isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!isOpen) item.classList.add('open');
-  }
+  // Preguntas frecuentes: se abren con clic, toque o teclado (Enter / espacio)
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+  });
 
   // Floating bar on scroll (oculta el botón flotante de WhatsApp mientras la barra está visible)
   const floatBar = document.getElementById('floatBar');
