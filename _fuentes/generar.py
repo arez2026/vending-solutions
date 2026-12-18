@@ -33,6 +33,16 @@ SITIO = "https://vendingsolutions.mx"
 TEL = "+52 55 8038 7757"
 WA = "https://wa.me/525580387757?text="
 FORM = "https://formspree.io/f/xzdlpnrn"
+GA = "G-RN2C4YP87Q"   # Google Analytics 4, propiedad vendingsolutions.mx
+GA_HEAD = """  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=""" + GA + """"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '""" + GA + """');
+  </script>
+"""
 
 
 def wa(msg: str) -> str:
@@ -203,7 +213,7 @@ SECTORES = [
 # El texto de cada guía vive en _fuentes/guias/<slug>.html. Mismas reglas: nada de cifras inventadas.
 FECHA = "2026-12-18"           # fecha de las páginas que se regeneran
 FECHA_LARGA = "18 de diciembre de 2026"
-FECHA_AVISO = "2026-12-17"     # última actualización del aviso de privacidad
+FECHA_AVISO = "2026-12-18"     # última actualización del aviso de privacidad
 
 GUIAS = [
     dict(
@@ -665,6 +675,16 @@ SCRIPT = """<script>
   menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
+  // Medición (Google Analytics): clics en WhatsApp y en el teléfono
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || typeof gtag !== 'function') return;
+    const zona = a.closest('[id]');
+    const donde = (zona && zona.id) || a.className.split(' ')[0] || 'pagina';
+    if (a.href.includes('wa.me/')) gtag('event', 'clic_whatsapp', { ubicacion: donde, pagina: location.pathname });
+    else if (a.href.startsWith('tel:')) gtag('event', 'clic_telefono', { ubicacion: donde, pagina: location.pathname });
+  });
+
   // Formulario: envío sin salir de la página y mensaje en español
   document.querySelectorAll('.js-form').forEach(form => {
     form.addEventListener('submit', async (e) => {
@@ -679,6 +699,7 @@ SCRIPT = """<script>
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
         if (!res.ok) throw new Error(res.status);
         form.reset();
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { pagina: location.pathname });
         status.textContent = '¡Gracias! Recibimos tu mensaje y te contactaremos muy pronto.';
         status.classList.add('ok');
       } catch (err) {
@@ -794,7 +815,7 @@ def pagina(s, publicados) -> str:
 {ld_txt}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+{GA_HEAD}  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/sectores.css" />
 </head>
@@ -988,7 +1009,7 @@ def cabeza(title, desc, url, og_titulo, og_img, ld) -> str:
 {ld_txt}
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+{GA_HEAD}  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/sectores.css" />
 </head>"""

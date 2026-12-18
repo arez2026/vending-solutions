@@ -123,6 +123,14 @@
   }
   </script>
 
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RN2C4YP87Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RN2C4YP87Q');
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -1609,6 +1617,7 @@
         guia = ['guias/comodato-renta-o-compra/', 'Compara comodato, renta y compra'];
       }
       const lugar = resp.lugar.v;
+      if (typeof gtag === 'function') gtag('event', 'cuestionario_resultado', { recomendacion: titulo, lugar: lugar });
       document.getElementById('qrTitulo').textContent = titulo;
       document.getElementById('qrTexto').textContent = texto;
       const extra = document.getElementById('qrExtra');
@@ -1661,6 +1670,16 @@
     heroVideo.src = heroVideo.dataset.src;
   }
 
+  // Medición (Google Analytics): clics en WhatsApp y en el teléfono
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || typeof gtag !== 'function') return;
+    const zona = a.closest('[id]');
+    const donde = (zona && zona.id) || a.className.split(' ')[0] || 'pagina';
+    if (a.href.includes('wa.me/')) gtag('event', 'clic_whatsapp', { ubicacion: donde, pagina: location.pathname });
+    else if (a.href.startsWith('tel:')) gtag('event', 'clic_telefono', { ubicacion: donde, pagina: location.pathname });
+  });
+
   // Formularios: envío sin salir de la página y mensaje en español
   document.querySelectorAll('.js-form').forEach(form => {
     form.addEventListener('submit', async (e) => {
@@ -1675,6 +1694,7 @@
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
         if (!res.ok) throw new Error(res.status);
         form.reset();
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { pagina: location.pathname });
         status.textContent = '¡Gracias! Recibimos tu mensaje y te contactaremos muy pronto.';
         status.classList.add('ok');
       } catch (err) {
