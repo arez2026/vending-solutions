@@ -76,7 +76,7 @@
         "name": "¿Hay contrato o plazo mínimo forzoso?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones."
+          "text": "En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones; en comodato solo te pedimos avisarnos con 30 días de anticipación."
         }
       },
       {
@@ -531,6 +531,57 @@
     .ti-temperature-minus{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M8 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5'/%3E%3Cpath d='M8 9l4 0'/%3E%3Cpath d='M16 9l6 0'/%3E%3C/svg%3E")}
     .ti-tools{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4'/%3E%3Cpath d='M14.5 5.5l4 4'/%3E%3Cpath d='M12 8l-5 -5l-4 4l5 5'/%3E%3Cpath d='M7 8l-1.5 1.5'/%3E%3Cpath d='M16 12l5 5l-4 4l-5 -5'/%3E%3Cpath d='M16 17l-1.5 1.5'/%3E%3C/svg%3E")}
     .ti-x{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M18 6l-12 12'/%3E%3Cpath d='M6 6l12 12'/%3E%3C/svg%3E")}
+    .ti-book{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0'/%3E%3Cpath d='M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0'/%3E%3Cpath d='M3 6l0 13'/%3E%3Cpath d='M12 6l0 13'/%3E%3Cpath d='M21 6l0 13'/%3E%3C/svg%3E")}
+    .ti-help-circle{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M12 16v.01'/%3E%3Cpath d='M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483'/%3E%3C/svg%3E")}
+    .ti-arrow-left{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M5 12l14 0'/%3E%3Cpath d='M5 12l6 6'/%3E%3Cpath d='M5 12l6 -6'/%3E%3C/svg%3E")}
+
+    /* CUESTIONARIO: ¿QUÉ MODALIDAD TE CONVIENE? */
+    .quiz-section { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); }
+    .quiz [hidden] { display: none !important; }
+    .quiz-section .eyebrow { color: #bfdbfe; }
+    .quiz-section .section-title { color: white; }
+    .quiz-section .section-desc { color: rgba(255,255,255,0.8); }
+    .quiz-section .section-head { margin-bottom: 2.25rem; }
+    .quiz { max-width: 780px; margin: 0 auto; background: white; border-radius: var(--radius); padding: 2rem 2.25rem; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .quiz-progress { display: flex; align-items: center; gap: 1rem; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .quiz-bar { flex: 1; height: 6px; background: var(--blue-pale); border-radius: 99px; overflow: hidden; }
+    .quiz-bar i { display: block; height: 100%; width: 33.3%; background: var(--blue-mid); border-radius: 99px; transition: width 0.3s; }
+    .quiz-q { font-size: 20px; font-weight: 800; color: var(--blue-dark); line-height: 1.3; margin-bottom: 1rem; outline: none; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .quiz-opts.two { grid-template-columns: repeat(2, 1fr); }
+    .quiz-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--bg-soft); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--text); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+    .quiz-opt:hover { border-color: var(--blue-mid); background: white; }
+    .quiz-opt:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 2px; }
+    .quiz-opt[aria-pressed="true"] { border-color: var(--blue-mid); background: var(--blue-pale); }
+    .quiz-opt i { font-size: 20px; color: var(--blue-mid); flex-shrink: 0; }
+    .quiz-opt.col { flex-direction: column; align-items: flex-start; gap: 3px; }
+    .quiz-opt small { display: block; font-size: 13px; font-weight: 400; color: var(--text-muted); }
+    .quiz-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; min-height: 32px; }
+    .quiz-link-btn { background: none; border: none; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--blue-mid); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; }
+    .quiz-link-btn:hover { text-decoration: underline; }
+    .quiz-tag { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #15803D; margin-bottom: 0.35rem; }
+    .quiz-result h3 { font-size: 26px; font-weight: 800; color: var(--blue-dark); line-height: 1.2; margin-bottom: 0.6rem; outline: none; }
+    .quiz-result > p { font-size: 15.5px; color: var(--text-muted); line-height: 1.7; }
+    .quiz-extra { background: var(--bg-soft); border-left: 3px solid var(--blue-mid); border-radius: 6px; padding: 10px 14px; margin-top: 0.85rem; font-size: 14px !important; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.4rem; }
+    .quiz-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; color: white; }
+    .btn-quiz-wa { background: #25D366; }
+    .btn-quiz-wa:hover { opacity: 0.9; }
+    .btn-quiz-form { background: var(--blue-mid); }
+    .btn-quiz-form:hover { background: var(--blue-dark); }
+    .quiz-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; font-size: 14px; }
+    .quiz-links a { color: var(--blue-mid); font-weight: 700; text-decoration: underline; }
+
+    /* GUÍAS */
+    .guides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .guide-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s, box-shadow 0.2s; }
+    .guide-card:hover { border-color: var(--blue-mid); box-shadow: 0 8px 24px rgba(13,36,114,0.08); }
+    .guide-icon { width: 52px; height: 52px; background: var(--blue-pale); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--blue-mid); margin-bottom: 1rem; }
+    .guide-card h3 { font-size: 18px; font-weight: 800; color: var(--blue-dark); line-height: 1.3; margin-bottom: 0.5rem; }
+    .guide-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.6; flex: 1; margin-bottom: 1rem; }
+    .guide-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--blue-mid); }
+    .guides-all { text-align: center; margin-top: 1.75rem; font-size: 14px; }
+    .guides-all a { color: var(--blue-mid); font-weight: 700; text-decoration: underline; }
 
     /* RESPONSIVE */
     @media (max-width: 1024px) {
@@ -550,6 +601,8 @@
       .testimonials-grid { grid-template-columns: 1fr; }
       .sectors-grid { grid-template-columns: repeat(2, 1fr); }
       .contact-grid { grid-template-columns: 1fr; }
+      .guides-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+      .quiz-opts { grid-template-columns: repeat(2, 1fr); }
       .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
       .nav-links { display: none; }
       .nav-links.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); box-shadow: 0 12px 24px rgba(0,0,0,0.08); padding: 0.5rem 1.5rem 1rem; }
@@ -587,6 +640,11 @@
       .compare-table td { border-bottom: none; padding: 4px 12px 12px; font-size: 13px; }
       .compare-table td.cmp-hi { background: none; }
       .compare-table td::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 700; color: var(--blue-mid); margin-bottom: 2px; }
+      .quiz { padding: 1.4rem 1.25rem; }
+      .quiz-q { font-size: 18px; }
+      .quiz-opts.two { grid-template-columns: 1fr; }
+      .quiz-opt { padding: 12px 12px; font-size: 14px; }
+      .quiz-actions a { flex: 1 1 100%; }
       .float-bar { padding: 10px 1rem; }
       .float-bar-text { display: none; }
       .float-bar-actions { width: 100%; }
@@ -923,7 +981,7 @@
             <tr><th scope="row">Instalación</th><td class="cmp-hi" data-l="Comodato">Gratis</td><td data-l="Renta">Se cotiza</td><td data-l="Venta">Se cotiza</td></tr>
             <tr><th scope="row">Tiempo de instalación</th><td class="cmp-hi" data-l="Comodato">Menos de 48 h hábiles</td><td data-l="Renta">Menos de 48 h hábiles</td><td data-l="Venta">Menos de 48 h hábiles</td></tr>
             <tr><th scope="row">Surtido</th><td class="cmp-hi" data-l="Comodato">Nosotros</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Tu empresa, o nosotros con costo aparte</td></tr>
-            <tr><th scope="row">Productos y precios</th><td class="cmp-hi" data-l="Comodato">Nosotros</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Tu empresa</td></tr>
+            <tr><th scope="row">Productos y precios</th><td class="cmp-hi" data-l="Comodato">Los acordamos contigo</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Tu empresa</td></tr>
             <tr><th scope="row">Mantenimiento</th><td class="cmp-hi" data-l="Comodato">Incluido</td><td data-l="Renta">Tu empresa</td><td data-l="Venta">Opcional, con costo aparte</td></tr>
             <tr><th scope="row">Contrato forzoso</th><td class="cmp-hi" data-l="Comodato">No</td><td data-l="Renta">No</td><td data-l="Venta">No aplica</td></tr>
             <tr><th scope="row">Factura CFDI</th><td class="cmp-hi" data-l="Comodato">Sí</td><td data-l="Renta">Sí</td><td data-l="Venta">Sí</td></tr>
@@ -935,6 +993,79 @@
     <div class="plans-note">
       <i class="ti ti-percentage"></i>
       <span><strong>¿Tu empresa tiene alto volumen de personas?</strong> Contamos con esquemas de comisión para casos especiales. <a href="#contacto" data-modalidad="Esquema de comisión">Pregúntanos →</a></span>
+    </div>
+  </div>
+</section>
+
+
+<!-- CUESTIONARIO -->
+<section class="section quiz-section" id="cuestionario" hidden>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">¿CUÁL ELIJO?</p>
+      <h2 class="section-title">¿Qué modalidad te conviene?</h2>
+      <p class="section-desc">Responde tres preguntas y te decimos cuál elegir. No te pedimos datos.</p>
+    </div>
+    <div class="quiz" id="quiz">
+      <div class="quiz-progress" id="quizProgreso"><span id="quizPaso">Pregunta 1 de 3</span><div class="quiz-bar" aria-hidden="true"><i id="quizBarra"></i></div></div>
+
+      <div class="quiz-step" data-paso="lugar" role="group" aria-labelledby="qq-lugar">
+        <p class="quiz-q" id="qq-lugar" tabindex="-1">¿Qué tipo de lugar es?</p>
+        <div class="quiz-opts">
+            <button type="button" class="quiz-opt" data-v="corporativos" data-t="Oficina o corporativo" aria-pressed="false"><i class="ti ti-building-skyscraper" aria-hidden="true"></i> Oficina o corporativo</button>
+            <button type="button" class="quiz-opt" data-v="fabricas" data-t="Fábrica o planta" aria-pressed="false"><i class="ti ti-building-factory-2" aria-hidden="true"></i> Fábrica o planta</button>
+            <button type="button" class="quiz-opt" data-v="escuelas" data-t="Escuela o universidad" aria-pressed="false"><i class="ti ti-school" aria-hidden="true"></i> Escuela o universidad</button>
+            <button type="button" class="quiz-opt" data-v="clinicas-y-hospitales" data-t="Clínica u hospital" aria-pressed="false"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i> Clínica u hospital</button>
+            <button type="button" class="quiz-opt" data-v="gimnasios" data-t="Gimnasio" aria-pressed="false"><i class="ti ti-barbell" aria-hidden="true"></i> Gimnasio</button>
+            <button type="button" class="quiz-opt" data-v="hoteles" data-t="Hotel" aria-pressed="false"><i class="ti ti-building" aria-hidden="true"></i> Hotel</button>
+            <button type="button" class="quiz-opt" data-v="plazas-comerciales" data-t="Plaza comercial" aria-pressed="false"><i class="ti ti-shopping-cart" aria-hidden="true"></i> Plaza comercial</button>
+            <button type="button" class="quiz-opt" data-v="agencias-automotrices" data-t="Agencia automotriz" aria-pressed="false"><i class="ti ti-car" aria-hidden="true"></i> Agencia automotriz</button>
+            <button type="button" class="quiz-opt" data-v="otro" data-t="Otro lugar" aria-pressed="false"><i class="ti ti-map-pin" aria-hidden="true"></i> Otro lugar</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-paso="surtido" role="group" aria-labelledby="qq-surtido" hidden>
+        <p class="quiz-q" id="qq-surtido" tabindex="-1">¿Quién quieres que surta la máquina?</p>
+        <div class="quiz-opts two">
+            <button type="button" class="quiz-opt col" data-v="nosotros" data-t="Que ustedes la surtan" aria-pressed="false"><strong>Ustedes</strong><small>Prefiero no ocuparme del surtido ni del mantenimiento</small></button>
+            <button type="button" class="quiz-opt col" data-v="empresa" data-t="Mi empresa la surte" aria-pressed="false"><strong>Mi empresa</strong><small>Queremos decidir los productos y los precios</small></button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-paso="gente" role="group" aria-labelledby="qq-gente" hidden>
+        <p class="quiz-q" id="qq-gente" tabindex="-1">¿Cuánta gente pasa por el lugar cada día?</p>
+        <div class="quiz-opts">
+            <button type="button" class="quiz-opt col" data-v="mucha" data-t="Mucha" aria-pressed="false"><strong>Mucha</strong><small>Hay movimiento todo el día</small></button>
+            <button type="button" class="quiz-opt col" data-v="poca" data-t="Poca" aria-pressed="false"><strong>Poca</strong><small>Es un espacio chico</small></button>
+            <button type="button" class="quiz-opt col" data-v="nose" data-t="No estoy seguro" aria-pressed="false"><strong>No estoy seguro</strong><small>Lo vemos juntos</small></button>
+        </div>
+      </div>
+
+      <div class="quiz-step" data-paso="equipo" role="group" aria-labelledby="qq-equipo" hidden>
+        <p class="quiz-q" id="qq-equipo" tabindex="-1">¿Prefieres rentar la máquina o comprarla?</p>
+        <div class="quiz-opts">
+            <button type="button" class="quiz-opt col" data-v="renta" data-t="Rentarla" aria-pressed="false"><strong>Rentarla</strong><small>Pago mensual, sin comprar</small></button>
+            <button type="button" class="quiz-opt col" data-v="venta" data-t="Comprarla" aria-pressed="false"><strong>Comprarla</strong><small>Que el equipo sea nuestro</small></button>
+            <button type="button" class="quiz-opt col" data-v="nose" data-t="Aún no lo sé" aria-pressed="false"><strong>Aún no lo sé</strong><small>Quiero comparar las dos</small></button>
+        </div>
+      </div>
+
+      <div class="quiz-result" id="quizResultado" hidden aria-live="polite">
+        <p class="quiz-tag">TE RECOMENDAMOS</p>
+        <h3 id="qrTitulo" tabindex="-1"></h3>
+        <p id="qrTexto"></p>
+        <p class="quiz-extra" id="qrExtra" hidden></p>
+        <div class="quiz-actions">
+          <a id="qrWa" class="btn-quiz-wa" href="https://wa.me/525580387757" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> Enviar por WhatsApp</a>
+          <a id="qrForm" class="btn-quiz-form" href="#contacto"><i class="ti ti-send"></i> Cotizar con el formulario</a>
+        </div>
+        <p class="quiz-links"><a id="qrSector" href="#" hidden></a><a id="qrGuia" href="#"></a></p>
+      </div>
+
+      <div class="quiz-nav">
+        <button type="button" class="quiz-link-btn" id="quizAtras" hidden><i class="ti ti-arrow-left"></i> Atrás</button>
+        <button type="button" class="quiz-link-btn" id="quizOtraVez" hidden><i class="ti ti-refresh"></i> Volver a empezar</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1154,7 +1285,7 @@
       </div>
       <div class="faq-item">
         <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">¿Hay contrato o plazo mínimo forzoso? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
-        <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones.</div>
+        <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones; en comodato solo te pedimos avisarnos con 30 días de anticipación.</div>
       </div>
       <div class="faq-item">
         <h3 class="faq-h"><button type="button" class="faq-question" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">¿Quién se encarga del mantenimiento y el surtido? <i class="ti ti-plus" aria-hidden="true"></i></button></h3>
@@ -1177,6 +1308,39 @@
         <div class="faq-answer" id="faq-a9" role="region" aria-labelledby="faq-q9">Actualmente tenemos cobertura en <strong>CDMX y toda el área metropolitana</strong>, incluyendo municipios del Estado de México y zonas conurbadas.</div>
       </div>
     </div>
+  </div>
+</section>
+
+
+<!-- GUÍAS -->
+<section class="section section-alt" id="guias">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">GUÍAS</p>
+      <h2 class="section-title">Antes de decidir, lee esto</h2>
+      <p class="section-desc">Te explicamos con calma cómo funciona cada modalidad y qué reglas aplican.</p>
+    </div>
+    <div class="guides-grid">
+      <a class="guide-card" href="guias/comodato-renta-o-compra/">
+        <div class="guide-icon"><i class="ti ti-adjustments"></i></div>
+        <h3>Comodato, renta o compra: ¿cuál le conviene a tu empresa?</h3>
+        <p>Quién invierte, quién surte, quién fija los precios y a quién le conviene cada modalidad.</p>
+        <span class="guide-more">Leer la guía <i class="ti ti-arrow-right"></i></span>
+      </a>
+      <a class="guide-card" href="guias/como-funciona-el-comodato/">
+        <div class="guide-icon"><i class="ti ti-gift"></i></div>
+        <h3>Cómo funciona el comodato de máquinas vending</h3>
+        <p>Qué pone cada parte, cómo se instala y qué pasa si un día ya no quieres la máquina.</p>
+        <span class="guide-more">Leer la guía <i class="ti ti-arrow-right"></i></span>
+      </a>
+      <a class="guide-card" href="guias/vending-en-escuelas/">
+        <div class="guide-icon"><i class="ti ti-school"></i></div>
+        <h3>Máquinas vending en escuelas: qué se puede vender</h3>
+        <p>Qué dicen los lineamientos de la SEP y Salud, y por qué también aplican a las máquinas.</p>
+        <span class="guide-more">Leer la guía <i class="ti ti-arrow-right"></i></span>
+      </a>
+    </div>
+    <p class="guides-all"><a href="guias/">Ver todas las guías</a></p>
   </div>
 </section>
 
@@ -1282,6 +1446,7 @@
         <li><a href="#maquinas">Máquinas</a></li>
         <li><a href="#beneficios">Beneficios</a></li>
         <li><a href="#proceso">Cómo funciona</a></li>
+        <li><a href="guias/">Guías</a></li>
         <li><a href="#clientes">Clientes</a></li>
         <li><a href="#faq">Preguntas frecuentes</a></li>
       </ul>
@@ -1361,6 +1526,114 @@
     floatBar.classList.toggle('visible', show);
     document.body.classList.toggle('bar-visible', show);
   }, { passive: true });
+
+  // Cuestionario «¿Qué modalidad te conviene?»: sin JavaScript la sección queda oculta
+  (function () {
+    const sec = document.getElementById('cuestionario');
+    if (!sec) return;
+    sec.hidden = false;
+    if (location.hash === '#cuestionario') sec.scrollIntoView();
+    const pasos = {};
+    sec.querySelectorAll('.quiz-step').forEach(s => { pasos[s.dataset.paso] = s; });
+    const res = document.getElementById('quizResultado');
+    const prog = document.getElementById('quizProgreso');
+    const atras = document.getElementById('quizAtras');
+    const otraVez = document.getElementById('quizOtraVez');
+    const SECTORES = { 'corporativos': 'oficinas y corporativos', 'fabricas': 'fábricas y plantas', 'escuelas': 'escuelas y universidades',
+      'clinicas-y-hospitales': 'clínicas y hospitales', 'gimnasios': 'gimnasios', 'hoteles': 'hoteles',
+      'plazas-comerciales': 'plazas comerciales', 'agencias-automotrices': 'agencias automotrices' };
+    let resp = {}, historia = ['lugar'];
+
+    function mostrar(paso) {
+      Object.values(pasos).forEach(s => { s.hidden = true; });
+      res.hidden = true;
+      const n = historia.length;
+      if (paso === 'resultado') {
+        prog.hidden = true;
+        resultado();
+        res.hidden = false;
+        document.getElementById('qrTitulo').focus({ preventScroll: true });
+      } else {
+        prog.hidden = false;
+        document.getElementById('quizPaso').textContent = 'Pregunta ' + n + ' de 3';
+        document.getElementById('quizBarra').style.width = (n / 3 * 100) + '%';
+        pasos[paso].hidden = false;
+        pasos[paso].querySelectorAll('.quiz-opt').forEach(b => b.setAttribute('aria-pressed', resp[paso] && resp[paso].v === b.dataset.v ? 'true' : 'false'));
+        if (n > 1) pasos[paso].querySelector('.quiz-q').focus({ preventScroll: true });
+      }
+      atras.hidden = n === 1;
+      otraVez.hidden = paso !== 'resultado';
+    }
+
+    function siguiente(paso) {
+      if (paso === 'lugar') return 'surtido';
+      if (paso === 'surtido') return resp.surtido.v === 'nosotros' ? 'gente' : 'equipo';
+      return 'resultado';
+    }
+
+    sec.querySelectorAll('.quiz-opt').forEach(b => b.addEventListener('click', () => {
+      const paso = b.closest('.quiz-step').dataset.paso;
+      resp[paso] = { v: b.dataset.v, t: b.dataset.t };
+      if (paso === 'surtido') { delete resp.gente; delete resp.equipo; }
+      b.setAttribute('aria-pressed', 'true');
+      const sig = siguiente(paso);
+      historia.push(sig);
+      setTimeout(() => mostrar(sig), 160);
+    }));
+    atras.addEventListener('click', () => { if (historia.length > 1) { historia.pop(); mostrar(historia[historia.length - 1]); } });
+    otraVez.addEventListener('click', () => { resp = {}; historia = ['lugar']; mostrar('lugar'); pasos.lugar.querySelector('.quiz-q').focus({ preventScroll: true }); });
+
+    function resultado() {
+      let titulo, texto, modalidad, guia;
+      if (resp.surtido.v === 'nosotros') {
+        modalidad = 'Comodato';
+        guia = ['guias/como-funciona-el-comodato/', 'Cómo funciona el comodato'];
+        if (resp.gente.v === 'mucha') {
+          titulo = 'Comodato';
+          texto = 'Instalamos la máquina sin costo, la surtimos y le damos mantenimiento; tu empresa aporta el espacio y la luz. Con movimiento todo el día, el comodato suele aplicar: lo confirmamos contigo.';
+        } else {
+          titulo = 'Comodato, si aplica a tu espacio';
+          texto = 'Instalamos la máquina sin costo, la surtimos y le damos mantenimiento. El comodato funciona mejor donde hay movimiento todo el día: cuéntanos de tu espacio y lo evaluamos contigo. Si no aplica, la renta es una buena alternativa.';
+        }
+      } else if (resp.equipo.v === 'renta') {
+        titulo = 'Renta'; modalidad = 'Renta';
+        texto = 'Pagas una mensualidad fija y tu empresa opera la máquina: la surte y decide qué productos ofrecer y a qué precio, incluso si quiere subsidiarlos para su gente. La instalación se cotiza.';
+        guia = ['guias/comodato-renta-o-compra/', 'Compara comodato, renta y compra'];
+      } else if (resp.equipo.v === 'venta') {
+        titulo = 'Compra'; modalidad = 'Venta';
+        texto = 'La máquina es tuya: te ayudamos a elegir el modelo y, si lo necesitas, te damos el mantenimiento y el surtido con costo aparte. Todo con factura.';
+        guia = ['guias/comodato-renta-o-compra/', 'Compara comodato, renta y compra'];
+      } else {
+        titulo = 'Renta o compra'; modalidad = 'Aún no lo sé';
+        texto = 'Las dos te dejan decidir los productos y los precios. En renta pagas una mensualidad fija; en compra, el equipo es tuyo. Te enviamos una cotización de cada una para que compares.';
+        guia = ['guias/comodato-renta-o-compra/', 'Compara comodato, renta y compra'];
+      }
+      const lugar = resp.lugar.v;
+      document.getElementById('qrTitulo').textContent = titulo;
+      document.getElementById('qrTexto').textContent = texto;
+      const extra = document.getElementById('qrExtra');
+      extra.hidden = lugar !== 'escuelas';
+      extra.textContent = 'En escuelas solo se pueden vender productos sin sellos ni leyendas de advertencia, por los lineamientos de la SEP.';
+      if (lugar === 'escuelas') guia = ['guias/vending-en-escuelas/', 'Qué se puede vender en escuelas'];
+      const g = document.getElementById('qrGuia');
+      g.href = guia[0]; g.textContent = guia[1];
+      const s = document.getElementById('qrSector');
+      s.hidden = !SECTORES[lugar];
+      if (SECTORES[lugar]) { s.href = 'sectores/' + lugar + '/'; s.textContent = 'Máquinas para ' + SECTORES[lugar]; }
+      const resumen = 'Lugar: ' + resp.lugar.t + '. Surtido: ' + resp.surtido.t.toLowerCase() + '. ' +
+        (resp.gente ? 'Gente: ' + resp.gente.t.toLowerCase() + '. ' : '') +
+        (resp.equipo ? 'Prefiero: ' + resp.equipo.t.toLowerCase() + '. ' : '') +
+        'Recomendación: ' + titulo.toLowerCase() + '.';
+      document.getElementById('qrWa').href = 'https://wa.me/525580387757?text=' +
+        encodeURIComponent('Hola, respondí el cuestionario del sitio. ' + resumen + ' ¿Me pueden dar informes?');
+      document.getElementById('qrForm').onclick = () => {
+        const sel = document.getElementById('c-modalidad');
+        if (sel) sel.value = modalidad;
+        const msj = document.getElementById('c-mensaje');
+        if (msj && !msj.value.trim()) msj.value = 'Respondí el cuestionario del sitio. ' + resumen;
+      };
+    }
+  })();
 
   // Botones de modalidad: preseleccionan la opción en el formulario de contacto
   document.querySelectorAll('[data-modalidad]').forEach(btn => {

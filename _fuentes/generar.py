@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Genera las páginas por sector de vendingsolutions.mx.
+"""Genera las páginas por sector y las guías de vendingsolutions.mx.
 
-Uso (desde la raíz del repo):  python3 _fuentes/sectores/generar.py
+Uso (desde la raíz del repo):
+  python3 _fuentes/generar.py          páginas, estilos y mapa del sitio
+  python3 _fuentes/generar.py --og     además, las imágenes para compartir (necesita Google Chrome)
 
 Escribe:
-  - css/sectores.css               estilos compartidos de las páginas por sector
+  - css/sectores.css               estilos compartidos de sectores y guías
   - sectores/<slug>/index.html     una página por sector con publicar=True
+  - guias/index.html               la lista de guías
+  - guias/<slug>/index.html        una página por guía; el texto vive en _fuentes/guias/<slug>.html
+  - sitemap.xml                    el mapa del sitio para Google
+  - img/og/<slug>.jpg              (con --og) la imagen de vista previa de cada página
 
 Los íconos se copian de index.html para que siempre sean los mismos.
 Reglas de contenido: no inventar cifras, clientes ni testimonios; gratis,
@@ -13,10 +19,16 @@ surtido y mantenimiento incluidos solo en comodato.
 """
 import html
 import json
+import math
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
+FUENTES = Path(__file__).resolve().parent
 SITIO = "https://vendingsolutions.mx"
 TEL = "+52 55 8038 7757"
 WA = "https://wa.me/525580387757?text="
@@ -99,7 +111,8 @@ SECTORES = [
             PAGO,
         ],
         nota=('Desde el 29 de marzo de 2025 rigen los lineamientos de la SEP y la Secretaría de Salud para la venta de alimentos y bebidas en las escuelas del Sistema Educativo Nacional, públicas y particulares. '
-              'Puedes consultarlos en el <a href="https://dof.gob.mx/nota_detalle.php?codigo=5740005&amp;fecha=30/09/2024" target="_blank" rel="noopener">Diario Oficial de la Federación del 30 de septiembre de 2024</a>.'),
+              'Puedes consultarlos en el <a href="https://dof.gob.mx/nota_detalle.php?codigo=5740005&amp;fecha=30/09/2024" target="_blank" rel="noopener">Diario Oficial de la Federación del 30 de septiembre de 2024</a>. '
+              '<a href="/guias/vending-en-escuelas/">Lee nuestra guía sobre qué se puede vender en escuelas</a>.'),
         maquinas=["hiboupro", "coollocker", "hibou52"],
         msg="Hola, me interesa una máquina vending para una escuela",
     ),
@@ -185,6 +198,40 @@ SECTORES = [
     ),
 ]
 
+
+# ---------------------------------------------------------------- guías
+# El texto de cada guía vive en _fuentes/guias/<slug>.html. Mismas reglas: nada de cifras inventadas.
+FECHA = "2026-12-18"           # fecha de las páginas que se regeneran
+FECHA_LARGA = "18 de diciembre de 2026"
+FECHA_AVISO = "2026-12-17"     # última actualización del aviso de privacidad
+
+GUIAS = [
+    dict(
+        slug="comodato-renta-o-compra", icono="ti-adjustments", corto="Comodato, renta o compra",
+        title="Comodato, renta o compra de una máquina vending: cuál conviene",
+        h1="Comodato, renta o compra: ¿cuál le conviene a tu empresa?",
+        desc="Compara las tres formas de tener una máquina vending en tu empresa: quién invierte, quién la surte, quién fija los precios y a quién le conviene cada una.",
+        og_titulo="Comodato, renta o compra: ¿cuál te conviene?", og_foto="hibou-52-mixta.webp", og_ajuste="contain",
+        msg="Hola, leí la guía de modalidades y quiero cotizar una máquina vending",
+    ),
+    dict(
+        slug="como-funciona-el-comodato", icono="ti-gift", corto="Cómo funciona el comodato",
+        title="Cómo funciona el comodato de máquinas vending",
+        h1="Cómo funciona el comodato de máquinas vending",
+        desc="Qué es el comodato de una máquina vending, qué pone cada parte, cómo se instala en menos de 48 horas hábiles y qué pasa si ya no la quieres.",
+        og_titulo="Cómo funciona el comodato de máquinas vending", og_foto="hibou-pro-refrigerada.webp", og_ajuste="contain",
+        msg="Hola, leí la guía del comodato y me interesa una máquina vending",
+    ),
+    dict(
+        slug="vending-en-escuelas", icono="ti-school", corto="Vending en escuelas",
+        title="Máquinas vending en escuelas: qué se puede vender según la SEP",
+        h1="Máquinas vending en escuelas: qué se puede vender",
+        desc="Qué dicen los lineamientos de la SEP y Salud sobre la venta de alimentos en escuelas, por qué aplican a las máquinas vending y qué productos sí se pueden ofrecer.",
+        og_titulo="Máquinas vending en escuelas: qué se puede vender", og_foto="sectores/escuelas.jpg", og_ajuste="cover",
+        msg="Hola, leí la guía de escuelas y me interesa una máquina vending para una escuela",
+    ),
+]
+
 # Preguntas tomadas tal cual de la sección de preguntas frecuentes de index.html
 PREGUNTAS = [
     ("¿Cuánto cuesta tener una máquina vending?",
@@ -194,7 +241,7 @@ PREGUNTAS = [
     ("¿Cuánto tiempo tarda la instalación?",
      "Una vez confirmado el acuerdo, instalamos la máquina en <strong>menos de 48 horas hábiles</strong>. El proceso de instalación en sí tarda aproximadamente 2-3 horas."),
     ("¿Hay contrato o plazo mínimo forzoso?",
-     "En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones."),
+     "En comodato y renta no manejamos contratos forzosos. Trabajamos con acuerdos flexibles basados en la confianza mutua. Si en algún momento deseas retirar la máquina, lo hacemos sin penalizaciones; en comodato solo te pedimos avisarnos con 30 días de anticipación."),
     ("¿En qué zonas tienen cobertura?",
      "Actualmente tenemos cobertura en <strong>CDMX y toda el área metropolitana</strong>, incluyendo municipios del Estado de México y zonas conurbadas."),
 ]
@@ -373,6 +420,78 @@ footer { background: #060e2e; color: rgba(255,255,255,0.55); padding: 3.5rem 2re
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 """
 
+CSS_GUIAS = r"""
+/* GUÍAS */
+.g-hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); color: white; padding: 3rem 1.5rem 3.25rem; }
+.g-hero-inner { max-width: 760px; margin: 0 auto; }
+.g-hero h1 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+.g-hero .lead { font-size: 17px; color: rgba(255,255,255,0.82); line-height: 1.7; }
+.g-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 13.5px; color: rgba(255,255,255,0.75); }
+.g-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.g-meta i { color: #bfdbfe; }
+.g-wrap { padding: 3rem 1.5rem 4rem; }
+.g-body { max-width: 760px; margin: 0 auto; font-size: 17px; line-height: 1.75; color: #1f2937; }
+.g-body > * + * { margin-top: 1.1rem; }
+.g-body h2 { font-size: clamp(21px, 2.4vw, 26px); font-weight: 800; color: var(--blue-dark); line-height: 1.25; margin-top: 2.6rem; }
+.g-body a { color: var(--blue-mid); font-weight: 600; text-decoration: underline; }
+.g-body strong { color: var(--text); }
+.g-lead { font-size: 19px; color: var(--text); line-height: 1.7; }
+.g-box { background: var(--bg-soft); border: 1px solid var(--blue-pale); border-left: 4px solid var(--blue-mid); border-radius: var(--radius); padding: 1.25rem 1.5rem; font-size: 16px; }
+.g-box-t { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.6rem; }
+.g-box-t i { color: var(--green-accent); font-size: 20px; }
+.g-box ul, .g-list, .g-card ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.g-steps { padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.g-steps li::marker { color: var(--blue-mid); font-weight: 800; }
+.g-table { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.g-table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.g-table th, .g-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.g-table thead th { background: var(--blue-dark); color: white; font-weight: 700; }
+.g-table tbody th { background: var(--bg-soft); color: var(--blue-dark); font-weight: 700; }
+.g-table tbody tr:last-child th, .g-table tbody tr:last-child td { border-bottom: none; }
+.g-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.g-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.4rem; font-size: 16px; }
+.g-card-t { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--blue-dark); margin-bottom: 0.6rem; }
+.g-card-t i { color: var(--blue-mid); font-size: 20px; }
+.g-more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.g-source { font-size: 14px; color: var(--text-muted); line-height: 1.65; border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 2.5rem !important; }
+.g-cta-box { max-width: 760px; margin: 3rem auto 0; background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%); color: white; border-radius: var(--radius); padding: 1.75rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; }
+.g-cta-box .t { font-size: 19px; font-weight: 800; margin-bottom: 0.2rem; }
+.g-cta-box .s { font-size: 14.5px; color: rgba(255,255,255,0.8); }
+.g-cta-box .s-btns { margin: 0; }
+
+/* LISTA DE GUÍAS */
+.guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.guides.two { grid-template-columns: repeat(2, 1fr); max-width: 840px; margin: 0 auto; }
+.guide-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s, box-shadow 0.2s; }
+.guide-card:hover { border-color: var(--blue-mid); box-shadow: 0 8px 24px rgba(13,36,114,0.08); }
+.guide-card h2, .guide-card h3 { font-size: 18px; font-weight: 800; color: var(--blue-dark); line-height: 1.3; margin-bottom: 0.5rem; }
+.guide-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.6; flex: 1; margin-bottom: 1rem; }
+.guide-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--blue-mid); }
+"""
+
+CSS_GUIAS_RESPONSIVE = r"""
+@media (max-width: 900px) {
+  .guides, .guides.two { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .g-hero { padding: 2rem 1.25rem 2.25rem; }
+  .g-wrap { padding: 2.25rem 1.25rem 3rem; }
+  .g-body { font-size: 16px; }
+  .g-lead { font-size: 17.5px; }
+  .g-split { grid-template-columns: 1fr; }
+  .g-table { border: none; border-radius: 0; overflow: visible; }
+  .g-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .g-table tr { display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; overflow: hidden; }
+  .g-table tbody th { display: block; border-bottom: 1px solid var(--border); }
+  .g-table td { display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .g-table td::before { content: attr(data-l); font-weight: 700; color: var(--blue-dark); text-align: left; }
+  .g-table tbody tr:last-child td { border-bottom: 1px solid var(--border); }
+  .g-table tbody tr td:last-child { border-bottom: none; }
+  .g-cta-box { padding: 1.5rem; }
+  .g-cta-box .s-btns { width: 100%; }
+}
+"""
+
 CSS_RESPONSIVE = r"""
 /* RESPONSIVE */
 @media (max-width: 1024px) {
@@ -457,6 +576,7 @@ def footer(publicados) -> str:
         <li><a href="/">Inicio</a></li>
         <li><a href="/#maquinas">Máquinas</a></li>
         <li><a href="/#modalidades">Modalidades</a></li>
+        <li><a href="/guias/">Guías</a></li>
         <li><a href="/#clientes">Clientes</a></li>
         <li><a href="/#faq">Preguntas frecuentes</a></li>
       </ul>
@@ -482,6 +602,54 @@ def footer(publicados) -> str:
     <span><a href="/aviso-de-privacidad.html" style="text-decoration:underline">Aviso de Privacidad</a> · CDMX y área metropolitana</span>
   </div>
 </footer>"""
+
+
+def bloque_contacto(titulo, asunto, campo, valor, m) -> str:
+    return f"""<section class="section" id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="eyebrow">CONTACTO</p>
+        <h2>{e(titulo)}</h2>
+        <p>Déjanos tus datos y te enviamos una propuesta a la medida, sin compromiso. También puedes escribirnos por WhatsApp.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-phone"></i></div><div><p class="ci-label">Teléfono</p><p class="ci-value"><a href="tel:+525580387757">{TEL}</a></p></div></div>
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-brand-whatsapp"></i></div><div><p class="ci-label">WhatsApp</p><p class="ci-value"><a href="{wa(m)}" target="_blank" rel="noopener">{TEL}</a></p></div></div>
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-mail"></i></div><div><p class="ci-label">Correo</p><p class="ci-value"><a href="mailto:alvaroe@vendingsolutions.mx">alvaroe@vendingsolutions.mx</a></p></div></div>
+          <div class="contact-item"><div class="ci-icon"><i class="ti ti-map-pin"></i></div><div><p class="ci-label">Cobertura</p><p class="ci-value">CDMX y área metropolitana</p></div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Solicita tu cotización</h3>
+        <p class="form-sub">Te respondemos a la brevedad.</p>
+        <form class="js-form" action="{FORM}" method="POST">
+          <input type="hidden" name="_subject" value="Nueva cotización desde vendingsolutions.mx ({e(asunto)})" />
+          <input type="hidden" name="{campo}" value="{e(valor)}" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+          <div class="form-row">
+            <div class="form-group"><label for="c-nombre">Nombre</label><input id="c-nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
+            <div class="form-group"><label for="c-empresa">Empresa</label><input id="c-empresa" type="text" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="c-email">Correo electrónico</label><input id="c-email" type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" required /></div>
+            <div class="form-group"><label for="c-telefono">Teléfono</label><input id="c-telefono" type="tel" name="telefono" placeholder="+52 55 0000 0000" autocomplete="tel" /></div>
+          </div>
+          <div class="form-group"><label for="c-modalidad">Modalidad de interés</label>
+            <select id="c-modalidad" name="modalidad">
+              <option value="">Selecciona una opción</option>
+              <option>Comodato</option><option>Renta</option><option>Venta</option>
+              <option>Esquema de comisión</option><option>Aún no lo sé</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" placeholder="Cuéntanos sobre tu espacio y qué necesitas..."></textarea></div>
+          <button type="submit" class="btn-submit"><i class="ti ti-send"></i> Enviar cotización</button>
+          <p class="form-legal">Al enviar este formulario aceptas nuestro <a href="/aviso-de-privacidad.html">Aviso de Privacidad</a>.</p>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>"""
 
 
 SCRIPT = """<script>
@@ -616,7 +784,7 @@ def pagina(s, publicados) -> str:
   <meta property="og:title" content="{e(s['h1'])} — Vending Solutions México" />
   <meta property="og:description" content="{e(s['desc'])}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{SITIO}/img/og-image.jpg" />
+  <meta property="og:image" content="{SITIO}/img/og/{s['slug']}.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -715,7 +883,7 @@ def pagina(s, publicados) -> str:
         <a href="{wa('Hola, quiero cotizar la compra de una máquina vending para ' + nombre.lower())}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
       </div>
     </div>
-    <p class="modes-note">En las tres: instalación en menos de 48 horas hábiles y factura CFDI. <a href="/#modalidades">Compara las modalidades</a></p>
+    <p class="modes-note">En las tres: instalación en menos de 48 horas hábiles y factura CFDI. <a href="/guias/comodato-renta-o-compra/">¿Cuál te conviene? Lee la guía</a></p>
   </div>
 </section>
 
@@ -753,51 +921,7 @@ def pagina(s, publicados) -> str:
   </div>
 </section>
 
-<section class="section" id="contacto">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-left">
-        <p class="eyebrow">CONTACTO</p>
-        <h2>Cotiza tu máquina vending para {e(nombre.lower())}</h2>
-        <p>Déjanos tus datos y te enviamos una propuesta a la medida, sin compromiso. También puedes escribirnos por WhatsApp.</p>
-        <div class="contact-items">
-          <div class="contact-item"><div class="ci-icon"><i class="ti ti-phone"></i></div><div><p class="ci-label">Teléfono</p><p class="ci-value"><a href="tel:+525580387757">{TEL}</a></p></div></div>
-          <div class="contact-item"><div class="ci-icon"><i class="ti ti-brand-whatsapp"></i></div><div><p class="ci-label">WhatsApp</p><p class="ci-value"><a href="{wa(m)}" target="_blank" rel="noopener">{TEL}</a></p></div></div>
-          <div class="contact-item"><div class="ci-icon"><i class="ti ti-mail"></i></div><div><p class="ci-label">Correo</p><p class="ci-value"><a href="mailto:alvaroe@vendingsolutions.mx">alvaroe@vendingsolutions.mx</a></p></div></div>
-          <div class="contact-item"><div class="ci-icon"><i class="ti ti-map-pin"></i></div><div><p class="ci-label">Cobertura</p><p class="ci-value">CDMX y área metropolitana</p></div></div>
-        </div>
-      </div>
-      <div class="form-card">
-        <h3>Solicita tu cotización</h3>
-        <p class="form-sub">Te respondemos a la brevedad.</p>
-        <form class="js-form" action="{FORM}" method="POST">
-          <input type="hidden" name="_subject" value="Nueva cotización desde vendingsolutions.mx (sector: {e(nombre)})" />
-          <input type="hidden" name="sector" value="{e(nombre)}" />
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-          <div class="form-row">
-            <div class="form-group"><label for="c-nombre">Nombre</label><input id="c-nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
-            <div class="form-group"><label for="c-empresa">Empresa</label><input id="c-empresa" type="text" name="empresa" placeholder="Nombre de tu empresa" autocomplete="organization" /></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label for="c-email">Correo electrónico</label><input id="c-email" type="email" name="email" placeholder="tu@empresa.com" autocomplete="email" required /></div>
-            <div class="form-group"><label for="c-telefono">Teléfono</label><input id="c-telefono" type="tel" name="telefono" placeholder="+52 55 0000 0000" autocomplete="tel" /></div>
-          </div>
-          <div class="form-group"><label for="c-modalidad">Modalidad de interés</label>
-            <select id="c-modalidad" name="modalidad">
-              <option value="">Selecciona una opción</option>
-              <option>Comodato</option><option>Renta</option><option>Venta</option>
-              <option>Esquema de comisión</option><option>Aún no lo sé</option>
-            </select>
-          </div>
-          <div class="form-group"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" placeholder="Cuéntanos sobre tu espacio y qué necesitas..."></textarea></div>
-          <button type="submit" class="btn-submit"><i class="ti ti-send"></i> Enviar cotización</button>
-          <p class="form-legal">Al enviar este formulario aceptas nuestro <a href="/aviso-de-privacidad.html">Aviso de Privacidad</a>.</p>
-          <p class="form-status" role="status"></p>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
+{bloque_contacto("Cotiza tu máquina vending para " + nombre.lower(), "sector: " + nombre, "sector", nombre, m)}
 
 <section class="section section-alt">
   <div class="container">
@@ -833,15 +957,312 @@ def pagina(s, publicados) -> str:
 """
 
 
+def cabeza(title, desc, url, og_titulo, og_img, ld) -> str:
+    ld_txt = "\n".join("  " + l for l in json.dumps(ld, ensure_ascii=False, indent=2).split("\n"))
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}" />
+  <link rel="canonical" href="{url}" />
+  <meta name="theme-color" content="#0D2472" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+
+  <!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Vending Solutions México" />
+  <meta property="og:title" content="{e(og_titulo)}" />
+  <meta property="og:description" content="{e(desc)}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{og_img}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos para Google -->
+  <script type="application/ld+json">
+{ld_txt}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/sectores.css" />
+</head>"""
+
+
+def cola(publicados, m) -> str:
+    return f"""<div class="cta">
+  <h2>¿Listo para tener tu máquina vending?</h2>
+  <p>En comodato: instalación gratuita en menos de 48 horas hábiles, sin contrato forzoso y sin inversión.</p>
+  <div class="s-btns">
+    <a href="#contacto" class="btn-yellow">Solicitar cotización gratis</a>
+    <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+    <a href="tel:+525580387757" class="btn-ghost"><i class="ti ti-phone"></i> Llamar ahora</a>
+  </div>
+</div>
+</main>
+
+{footer(publicados)}
+
+<a href="{wa(m)}" target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+
+{SCRIPT}
+
+</body>
+</html>
+"""
+
+
+def tarjeta_guia(g, h="h3") -> str:
+    return f"""      <a class="guide-card" href="/guias/{g['slug']}/">
+        <div class="reason-icon"><i class="ti {g['icono']}"></i></div>
+        <{h}>{e(g['h1'])}</{h}>
+        <p>{e(g['desc'])}</p>
+        <span class="guide-more">Leer la guía <i class="ti ti-arrow-right"></i></span>
+      </a>"""
+
+
+def pagina_guia(g, publicados) -> str:
+    url = f"{SITIO}/guias/{g['slug']}/"
+    cuerpo = (FUENTES / "guias" / f"{g['slug']}.html").read_text(encoding="utf-8").strip()
+    palabras = len(re.sub(r"<[^>]+>", " ", cuerpo).split())
+    minutos = max(1, math.ceil(palabras / 200))
+    og = f"{SITIO}/img/og/guia-{g['slug']}.jpg"
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": g["h1"],
+                "description": g["desc"],
+                "url": url,
+                "mainEntityOfPage": url,
+                "image": og,
+                "inLanguage": "es-MX",
+                "datePublished": FECHA,
+                "dateModified": FECHA,
+                "author": {"@type": "Organization", "name": "Vending Solutions México", "url": f"{SITIO}/"},
+                "publisher": {"@type": "Organization", "name": "Vending Solutions México", "url": f"{SITIO}/",
+                              "logo": {"@type": "ImageObject", "url": f"{SITIO}/img/logo.png"}},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITIO}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Guías", "item": f"{SITIO}/guias/"},
+                    {"@type": "ListItem", "position": 3, "name": g["corto"], "item": url},
+                ],
+            },
+        ],
+    }
+    otras = "\n".join(tarjeta_guia(o) for o in GUIAS if o["slug"] != g["slug"])
+    m = g["msg"]
+    return cabeza(f"{g['title']} | Vending Solutions México", g["desc"], url, g["og_titulo"], og, ld) + f"""
+<body>
+
+{nav()}
+
+<header class="g-hero">
+  <div class="g-hero-inner">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+      <ol><li><a href="/">Inicio</a></li><li><a href="/guias/">Guías</a></li><li aria-current="page">{e(g['corto'])}</li></ol>
+    </nav>
+    <div class="s-badge"><i class="ti ti-book"></i> GUÍA</div>
+    <h1>{e(g['h1'])}</h1>
+    <p class="g-meta"><span><i class="ti ti-refresh"></i> Actualizada el {FECHA_LARGA}</span><span><i class="ti ti-clock-24"></i> {minutos} min de lectura</span></p>
+  </div>
+</header>
+
+<main>
+<div class="g-wrap">
+  <article class="g-body">
+{cuerpo}
+  </article>
+  <div class="g-cta-box">
+    <div>
+      <p class="t">¿No sabes qué modalidad te conviene?</p>
+      <p class="s">Responde tres preguntas y te decimos cuál elegir.</p>
+    </div>
+    <div class="s-btns">
+      <a href="/#cuestionario" class="btn-yellow"><i class="ti ti-help-circle"></i> Responder</a>
+      <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">MÁS GUÍAS</p>
+      <h2 class="section-title">Sigue leyendo</h2>
+    </div>
+    <div class="guides two">
+{otras}
+    </div>
+  </div>
+</section>
+
+{bloque_contacto("Cotiza tu máquina vending", "guía: " + g["corto"], "guia", g["corto"], m)}
+
+""" + cola(publicados, m)
+
+
+def pagina_guias(publicados) -> str:
+    url = f"{SITIO}/guias/"
+    desc = "Guías para elegir y operar una máquina vending en tu empresa: comodato, renta o compra, cómo funciona el comodato y qué se puede vender en escuelas."
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITIO}/"},
+            {"@type": "ListItem", "position": 2, "name": "Guías", "item": url},
+        ],
+    }
+    tarjetas = "\n".join(tarjeta_guia(g, "h2") for g in GUIAS)
+    m = "Hola, me interesa una máquina vending"
+    return cabeza("Guías sobre máquinas vending | Vending Solutions México", desc, url,
+                  "Guías para elegir tu máquina vending", f"{SITIO}/img/og/guias.jpg", ld) + f"""
+<body>
+
+{nav()}
+
+<header class="g-hero">
+  <div class="g-hero-inner">
+    <nav class="crumbs" aria-label="Ruta de navegación">
+      <ol><li><a href="/">Inicio</a></li><li aria-current="page">Guías</li></ol>
+    </nav>
+    <div class="s-badge"><i class="ti ti-book"></i> GUÍAS</div>
+    <h1>Guías para elegir tu máquina vending</h1>
+    <p class="lead">Lo que conviene saber antes de poner una máquina en tu empresa: cómo funciona cada modalidad, qué pone cada parte y qué reglas aplican.</p>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="container">
+    <div class="guides">
+{tarjetas}
+    </div>
+  </div>
+</section>
+
+{bloque_contacto("Cotiza tu máquina vending", "guías", "guia", "Lista de guías", m)}
+
+""" + cola(publicados, m)
+
+
+# ---------------------------------------------------------------- imágenes para compartir (1200 × 630)
+OG_CSS = """
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Inter', sans-serif; background: white; }
+.w { display: grid; grid-template-columns: 650px 550px; height: 630px; }
+.l { padding: 50px 40px 70px 64px; display: flex; flex-direction: column; }
+.logo { height: 92px; width: auto; align-self: flex-start; }
+.txt { margin-top: auto; }
+.eb { font-size: 21px; font-weight: 800; letter-spacing: 3px; color: #1D4ED8; margin-bottom: 14px; }
+h1 { font-size: 56px; font-weight: 800; line-height: 1.08; color: #0D2472; letter-spacing: -1px; }
+h1.largo { font-size: 46px; }
+.sub { margin-top: 22px; font-size: 22px; font-weight: 600; color: #475569; }
+.r { background: linear-gradient(135deg, #0D2472 0%, #1D4ED8 100%); display: flex; align-items: center; justify-content: center; }
+.foto { width: 460px; height: 320px; border-radius: 20px; object-fit: cover; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+.foto.contain { width: 400px; height: 440px; object-fit: contain; background: white; padding: 22px; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #1D4ED8; }
+.bar span { position: absolute; left: 64px; top: 4px; font-size: 15px; font-weight: 700; color: white; letter-spacing: 1px; }
+"""
+
+
+def og_html(eyebrow, titulo, foto, ajuste, sub) -> str:
+    raiz = RAIZ.as_uri()
+    largo = ' class="largo"' if len(titulo) > 34 else ""
+    clase = "foto contain" if ajuste == "contain" else "foto"
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>{OG_CSS}</style></head><body>
+<div class="w">
+  <div class="l">
+    <img class="logo" src="{raiz}/img/logo.png" alt="">
+    <div class="txt">
+      <p class="eb">{e(eyebrow)}</p>
+      <h1{largo}>{e(titulo)}</h1>
+      <p class="sub">{e(sub)}</p>
+    </div>
+  </div>
+  <div class="r"><img class="{clase}" src="{raiz}/img/{foto}" alt=""></div>
+</div>
+<div class="bar"><span>VENDINGSOLUTIONS.MX</span></div>
+</body></html>"""
+
+
+def imagenes_og(publicados):
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if not Path(chrome).exists():
+        sys.exit("No encontré Google Chrome; sin él no puedo dibujar las imágenes.")
+    sub = "Comodato sin inversión · Renta · Venta"
+    piezas = [(s["slug"], "MÁQUINAS VENDING PARA", s["nombre"], f"sectores/{s['foto']}", "cover", sub) for s in publicados]
+    piezas += [(f"guia-{g['slug']}", "GUÍA", g["og_titulo"], g["og_foto"], g["og_ajuste"], "CDMX y Estado de México") for g in GUIAS]
+    piezas.append(("guias", "GUÍAS", "Para elegir tu máquina vending", "jofemar-vision-plus.webp", "contain", "Comodato, renta, compra y escuelas"))
+    destino = RAIZ / "img" / "og"
+    destino.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for nombre, eb, titulo, foto, ajuste, sub_txt in piezas:
+            pagina_og = tmp / f"{nombre}.html"
+            pagina_og.write_text(og_html(eb, titulo, foto, ajuste, sub_txt), encoding="utf-8")
+            png = tmp / f"{nombre}.png"
+            subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp / 'perfil'}",
+                            "--window-size=1200,630", "--virtual-time-budget=6000", f"--screenshot={png}", pagina_og.as_uri()],
+                           check=True, capture_output=True)
+            jpg = destino / f"{nombre}.jpg"
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", str(png), "--out", str(jpg)],
+                           check=True, capture_output=True)
+            print("ok", jpg.relative_to(RAIZ))
+
+
+# ---------------------------------------------------------------- mapa del sitio
+def mapa_del_sitio(publicados) -> str:
+    urls = [("/", FECHA, "weekly", "1.0")]
+    urls += [(f"/sectores/{s['slug']}/", FECHA, "monthly", "0.8") for s in publicados]
+    urls.append(("/guias/", FECHA, "monthly", "0.7"))
+    urls += [(f"/guias/{g['slug']}/", FECHA, "monthly", "0.7") for g in GUIAS]
+    urls.append(("/aviso-de-privacidad.html", FECHA_AVISO, "yearly", "0.3"))
+    filas = "\n".join(f"""  <url>
+    <loc>{SITIO}{u}</loc>
+    <lastmod>{f}</lastmod>
+    <changefreq>{c}</changefreq>
+    <priority>{p}</priority>
+  </url>""" for u, f, c, p in urls)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{filas}
+</urlset>
+"""
+
+
 def main():
     publicados = [s for s in SECTORES if s["publicar"]]
     (RAIZ / "css").mkdir(exist_ok=True)
-    (RAIZ / "css" / "sectores.css").write_text(CSS_BASE + iconos_desde_index() + CSS_RESPONSIVE, encoding="utf-8")
+    (RAIZ / "css" / "sectores.css").write_text(CSS_BASE + CSS_GUIAS + iconos_desde_index() + CSS_RESPONSIVE + CSS_GUIAS_RESPONSIVE, encoding="utf-8")
     for s in publicados:
         d = RAIZ / "sectores" / s["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(pagina(s, publicados), encoding="utf-8")
         print("ok", f"sectores/{s['slug']}/index.html")
+    (RAIZ / "guias").mkdir(exist_ok=True)
+    (RAIZ / "guias" / "index.html").write_text(pagina_guias(publicados), encoding="utf-8")
+    print("ok guias/index.html")
+    for g in GUIAS:
+        d = RAIZ / "guias" / g["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(pagina_guia(g, publicados), encoding="utf-8")
+        print("ok", f"guias/{g['slug']}/index.html")
+    (RAIZ / "sitemap.xml").write_text(mapa_del_sitio(publicados), encoding="utf-8")
+    print("ok sitemap.xml")
+    if "--og" in sys.argv:
+        imagenes_og(publicados)
 
 
 if __name__ == "__main__":
