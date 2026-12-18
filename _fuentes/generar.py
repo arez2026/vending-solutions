@@ -564,7 +564,7 @@ def nav() -> str:
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="tel:+525580387757" class="nav-phone"><i class="ti ti-phone-call"></i> {TEL}</a>
+      <a href="https://wa.me/525580387757" target="_blank" rel="noopener" class="nav-phone" aria-label="Escribir por WhatsApp al {TEL}"><i class="ti ti-brand-whatsapp"></i> {TEL}</a>
       <a href="#contacto" class="nav-cta">Cotización gratis</a>
     </div>
     <button class="hamburger" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><i class="ti ti-menu-2"></i></button>
@@ -600,9 +600,8 @@ def footer(publicados) -> str:
     <div class="footer-col">
       <h4>Contacto</h4>
       <ul>
-        <li><a href="tel:+525580387757">{TEL}</a></li>
+        <li><a href="https://wa.me/525580387757" target="_blank" rel="noopener">WhatsApp {TEL}</a></li>
         <li><a href="mailto:alvaroe@vendingsolutions.mx">alvaroe@vendingsolutions.mx</a></li>
-        <li><a href="https://wa.me/525580387757" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="#contacto">Cotización gratis</a></li>
       </ul>
     </div>
@@ -623,7 +622,6 @@ def bloque_contacto(titulo, asunto, campo, valor, m) -> str:
         <h2>{e(titulo)}</h2>
         <p>Déjanos tus datos y te enviamos una propuesta a la medida, sin compromiso. También puedes escribirnos por WhatsApp.</p>
         <div class="contact-items">
-          <div class="contact-item"><div class="ci-icon"><i class="ti ti-phone"></i></div><div><p class="ci-label">Teléfono</p><p class="ci-value"><a href="tel:+525580387757">{TEL}</a></p></div></div>
           <div class="contact-item"><div class="ci-icon"><i class="ti ti-brand-whatsapp"></i></div><div><p class="ci-label">WhatsApp</p><p class="ci-value"><a href="{wa(m)}" target="_blank" rel="noopener">{TEL}</a></p></div></div>
           <div class="contact-item"><div class="ci-icon"><i class="ti ti-mail"></i></div><div><p class="ci-label">Correo</p><p class="ci-value"><a href="mailto:alvaroe@vendingsolutions.mx">alvaroe@vendingsolutions.mx</a></p></div></div>
           <div class="contact-item"><div class="ci-icon"><i class="ti ti-map-pin"></i></div><div><p class="ci-label">Cobertura</p><p class="ci-value">CDMX y área metropolitana</p></div></div>
@@ -732,7 +730,6 @@ def pagina(s, publicados) -> str:
                     "@type": "LocalBusiness",
                     "name": "Vending Solutions México",
                     "url": f"{SITIO}/",
-                    "telephone": TEL,
                 },
             },
             {
@@ -962,7 +959,6 @@ def pagina(s, publicados) -> str:
   <div class="s-btns">
     <a href="#contacto" class="btn-yellow">Solicitar cotización gratis</a>
     <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
-    <a href="tel:+525580387757" class="btn-ghost"><i class="ti ti-phone"></i> Llamar ahora</a>
   </div>
 </div>
 </main>
@@ -1022,7 +1018,6 @@ def cola(publicados, m) -> str:
   <div class="s-btns">
     <a href="#contacto" class="btn-yellow">Solicitar cotización gratis</a>
     <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
-    <a href="tel:+525580387757" class="btn-ghost"><i class="ti ti-phone"></i> Llamar ahora</a>
   </div>
 </div>
 </main>
