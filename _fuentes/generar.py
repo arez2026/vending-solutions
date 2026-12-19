@@ -14,6 +14,8 @@ Escribe:
   - img/og/<slug>.jpg              (con --og) la imagen de vista previa de cada página
 
 Los íconos se copian de index.html para que siempre sean los mismos.
+Las animaciones (css/animaciones.css y js/animaciones.js) se escriben a mano
+y las comparten el inicio, los sectores y las guías; aquí solo se enlazan.
 Reglas de contenido: no inventar cifras, clientes ni testimonios; gratis,
 surtido y mantenimiento incluidos solo en comodato.
 """
@@ -815,6 +817,8 @@ def pagina(s, publicados) -> str:
 {GA_HEAD}  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/sectores.css" />
+  <link rel="stylesheet" href="/css/animaciones.css" />
+  <script src="/js/animaciones.js" defer></script>
 </head>
 <body>
 
@@ -1008,6 +1012,8 @@ def cabeza(title, desc, url, og_titulo, og_img, ld) -> str:
 {GA_HEAD}  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/sectores.css" />
+  <link rel="stylesheet" href="/css/animaciones.css" />
+  <script src="/js/animaciones.js" defer></script>
 </head>"""
 
 

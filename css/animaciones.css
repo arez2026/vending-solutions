@@ -1,0 +1,146 @@
+/* Animaciones del sitio — Vending Solutions México
+   Las usan el inicio, los sectores y las guías.
+   1. Entrada de la portada al abrir la página.
+   2. Aparición al hacer scroll, en cascada: la clase .vs-rv la pone /js/animaciones.js
+      solo a lo que todavía no se ve; sin ese script todo queda visible como siempre.
+   3. Línea que se va llenando en los 4 pasos.
+   4. Tarjetas y botones que reaccionan al pasar el mouse (o al tocarlos en el celular).
+   Todo se apaga si el sistema pide «reducir movimiento». */
+
+@keyframes vs-subir {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes vs-lado {
+  from { opacity: 0; transform: translateX(32px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes vs-pulso {
+  0%, 100% { transform: scale(1); }
+  45%      { transform: scale(1.14); box-shadow: 0 0 0 10px rgba(29, 78, 216, 0.16); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Portada (el recorte lateral evita que la foto que entra de lado saque una barra de scroll) */
+  .hero, .s-hero { overflow-x: clip; }
+  .hero-left > *,
+  .s-hero-inner > div:first-child > *,
+  .g-hero-inner > * {
+    animation: vs-subir 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-left > :nth-child(2), .s-hero-inner > div:first-child > :nth-child(2), .g-hero-inner > :nth-child(2) { animation-delay: 0.08s; }
+  .hero-left > :nth-child(3), .s-hero-inner > div:first-child > :nth-child(3), .g-hero-inner > :nth-child(3) { animation-delay: 0.16s; }
+  .hero-left > :nth-child(4), .s-hero-inner > div:first-child > :nth-child(4), .g-hero-inner > :nth-child(4) { animation-delay: 0.24s; }
+  .hero-left > :nth-child(5), .s-hero-inner > div:first-child > :nth-child(5), .g-hero-inner > :nth-child(5) { animation-delay: 0.32s; }
+  .hero-left > :nth-child(6), .s-hero-inner > div:first-child > :nth-child(6), .g-hero-inner > :nth-child(6) { animation-delay: 0.40s; }
+  .hero-card, .s-photo {
+    animation: vs-lado 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+  }
+
+  /* 2. Aparición al hacer scroll (la espera de cada pieza la pone el script) */
+  .vs-rv.vs-rv {
+    opacity: 0;
+    transform: translateY(36px);
+    transition-property: opacity, transform;
+    transition-duration: 0.75s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .vs-rv.vs-rv.vs-visto { opacity: 1; transform: none; }
+
+  /* 3. Los 4 pasos: la línea se llena y cada número late cuando la línea llega */
+  .vs-linea { position: relative; }
+  .vs-linea::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 35px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--blue-mid), #60a5fa);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.4s cubic-bezier(0.6, 0, 0.3, 1) 0.3s;
+    z-index: 0;
+  }
+  .vs-linea.vs-llena::after { transform: scaleX(1); }
+  .steps.vs-linea::before {
+    content: '';
+    position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    top: 29px;
+    height: 2px;
+    background: var(--blue-pale);
+    z-index: 0;
+  }
+  .steps.vs-linea::after { left: 12.5%; right: 12.5%; top: 28px; }
+  .steps.vs-linea > .step { position: relative; z-index: 1; }
+  .vs-llena .process-num, .vs-llena .step-num { animation: vs-pulso 0.7s ease-out both; }
+  .vs-llena > :nth-child(1) .process-num, .vs-llena > :nth-child(1) .step-num { animation-delay: 0.30s; }
+  .vs-llena > :nth-child(2) .process-num, .vs-llena > :nth-child(2) .step-num { animation-delay: 0.75s; }
+  .vs-llena > :nth-child(3) .process-num, .vs-llena > :nth-child(3) .step-num { animation-delay: 1.20s; }
+  .vs-llena > :nth-child(4) .process-num, .vs-llena > :nth-child(4) .step-num { animation-delay: 1.65s; }
+
+  /* 4. Botones: suben un poco con el mouse y se hunden al tocarlos */
+  .btn-hero-wa, .btn-cta-wa, .btn-cta-ghost, .btn-yellow, .btn-wa, .nav-cta, .btn-submit,
+  .plan-cta, .plan-wa, .mode-wa, .btn-catalog-primary, .btn-catalog-wa, .machine-cta a,
+  .proveedor-banner a, .hero-card-form button, .btn-quiz-wa, .btn-quiz-form, .others a {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease,
+                color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  }
+  .btn-hero-primary:active, .btn-hero-wa:active, .btn-cta-yellow:active, .btn-cta-wa:active,
+  .btn-cta-ghost:active, .btn-yellow:active, .btn-wa:active, .nav-cta:active, .btn-submit:active,
+  .plan-cta:active, .plan-wa:active, .mode-wa:active, .btn-catalog-primary:active,
+  .btn-catalog-wa:active, .machine-cta a:active, .hero-card-form button:active,
+  .btn-quiz-wa:active, .btn-quiz-form:active {
+    transform: scale(0.97);
+  }
+}
+
+/* 4. Tarjetas y botones al pasar el mouse (solo en equipos con mouse) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .benefit-card, .plan-card, .testimonial-card, .guide-card, .reason, .mode, .machine {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.2s ease;
+  }
+  .benefit-card:hover, .plan-card:hover, .testimonial-card:hover, .guide-card:hover,
+  .reason:hover, .mode:hover, .machine:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 44px rgba(13, 36, 114, 0.13);
+  }
+  .benefit-icon-wrap, .reason-icon {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease;
+  }
+  .benefit-card:hover .benefit-icon-wrap, .reason:hover .reason-icon, .guide-card:hover .reason-icon {
+    transform: scale(1.1) rotate(-6deg);
+    background: var(--blue-mid);
+    color: white;
+  }
+  .guide-more i { display: inline-block; transition: transform 0.2s ease; }
+  .guide-card:hover .guide-more i { transform: translateX(4px); }
+  .machine-photo img { transition: transform 0.4s ease; }
+  .machine:hover .machine-photo img { transform: scale(1.05); }
+
+  .btn-hero-wa:hover, .btn-cta-wa:hover, .btn-wa:hover, .btn-catalog-wa:hover, .machine-cta .m-wa:hover, .btn-quiz-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+  }
+  .btn-yellow:hover { transform: translateY(-2px); }
+  .btn-cta-ghost:hover, .nav-cta:hover, .btn-submit:hover, .plan-cta:hover, .plan-wa:hover,
+  .mode-wa:hover, .btn-catalog-primary:hover, .machine-cta a:first-child:hover,
+  .proveedor-banner a:hover, .hero-card-form button:hover, .btn-quiz-form:hover, .others a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(13, 36, 114, 0.18);
+  }
+}
+
+@media (max-width: 900px) {
+  .vs-linea::after, .steps.vs-linea::before { display: none; }
+  /* En celular la tarjeta y la foto de la portada entran desde abajo, sin moverse de lado */
+  .hero-card, .s-photo { animation-name: vs-subir; }
+}
+
+@media print {
+  .vs-rv { opacity: 1 !important; transform: none !important; }
+}
