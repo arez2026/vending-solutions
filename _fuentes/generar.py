@@ -223,6 +223,7 @@ SECTORES = [
 FECHA = "2026-12-18"           # fecha de las páginas que se regeneran
 FECHA_LARGA = "18 de diciembre de 2026"
 FECHA_AVISO = "2026-12-18"     # última actualización del aviso de privacidad
+FECHA_CAFE = "2026-12-20"      # fecha de la página de máquinas de café
 
 GUIAS = [
     dict(
@@ -498,6 +499,34 @@ CSS_GUIAS = r"""
 .guide-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--blue-mid); }
 """
 
+CSS_CAFE = r"""
+/* Página de máquinas de café */
+.s-photo.s-cafe { position: relative; height: 470px; border-radius: var(--radius); background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF4EA 55%, #F1E2CC 100%); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.s-photo.s-cafe img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; padding: 34px 20px 58px; border-radius: 0; box-shadow: none; mix-blend-mode: multiply; }
+.s-cafe .m-brand { position: absolute; top: 14px; left: 14px; background: var(--blue-dark); color: white; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 99px; }
+.cafe-bebidas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: -0.5rem 0 1.6rem; }
+.cafe-bebidas li { font-size: 13.5px; font-weight: 700; color: #FCE7C8; background: rgba(255,255,255,0.08); border: 1px solid rgba(243,201,142,0.45); padding: 6px 14px; border-radius: 99px; }
+.cafe-ficha { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: center; max-width: 900px; margin: 0 auto; background: white; border: 1px solid #EAD7BF; border-radius: var(--radius); padding: 2rem 2.25rem; box-shadow: 0 18px 50px rgba(120,72,28,0.10); }
+.cafe-ficha-foto { height: 380px; border-radius: var(--radius-sm); background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF4EA 60%, #F1E2CC 100%); display: flex; align-items: center; justify-content: center; }
+.cafe-ficha-foto img { height: 340px; width: auto; mix-blend-mode: multiply; }
+.cafe-ficha dl { display: grid; gap: 0; }
+.cafe-ficha dl div { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+.cafe-ficha dl div:last-child { border-bottom: none; }
+.cafe-ficha dt { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #8A4B1C; padding-top: 2px; }
+.cafe-ficha dd { font-size: 15px; color: var(--text); line-height: 1.55; }
+.m-mas { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #8A4B1C; margin: -0.5rem 0 1rem; }
+.m-mas:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .s-photo.s-cafe { height: 380px; max-width: 520px; width: 100%; }
+  .cafe-ficha { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.25rem; }
+  .cafe-ficha-foto { height: 300px; }
+  .cafe-ficha-foto img { height: 270px; }
+}
+@media (max-width: 600px) {
+  .cafe-ficha dl div { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+"""
+
 CSS_GUIAS_RESPONSIVE = r"""
 @media (max-width: 900px) {
   .guides, .guides.two { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
@@ -607,6 +636,7 @@ def footer(publicados) -> str:
       <ul>
         <li><a href="/">Inicio</a></li>
         <li><a href="/#maquinas">Máquinas</a></li>
+        <li><a href="/maquinas-de-cafe/">Máquinas de café</a></li>
         <li><a href="/#modalidades">Modalidades</a></li>
         <li><a href="/guias/">Guías</a></li>
         <li><a href="/#clientes">Clientes</a></li>
@@ -800,6 +830,7 @@ def pagina(s, publicados) -> str:
           <p class="m-kicker"><i class="ti ti-coffee"></i> Novedad · Máquina de café</p>
           <h3>Necta Opera</h3>
           <p>{e(s["cafe"])} De la marca italiana Necta, en comodato, renta o venta.</p>
+          <a href="/maquinas-de-cafe/" class="m-mas">Conoce la máquina de café <i class="ti ti-arrow-right"></i></a>
           <div class="machine-cta">
             <a href="#contacto">Solicitar cotización</a>
             <a href="{wa('Hola, me interesa la máquina de café Necta Opera para ' + nombre.lower())}" target="_blank" rel="noopener" class="m-wa" aria-label="Preguntar por WhatsApp por la máquina de café Necta Opera"><i class="ti ti-brand-whatsapp"></i></a>
@@ -997,6 +1028,267 @@ def pagina(s, publicados) -> str:
 
 <div class="cta">
   <h2>¿Listo para tener tu máquina vending?</h2>
+  <p>En comodato: instalación gratuita en menos de 48 horas hábiles, sin contrato forzoso y sin inversión.</p>
+  <div class="s-btns">
+    <a href="#contacto" class="btn-yellow">Solicitar cotización gratis</a>
+    <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+  </div>
+</div>
+</main>
+
+{footer(publicados)}
+
+<a href="{wa(m)}" target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+
+{SCRIPT}
+
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------- página de máquinas de café
+# Solo datos confirmados por Álvaro (2026-12-20) y de la ficha oficial de Necta: no agregar precios ni cifras.
+CAFE = dict(
+    slug="maquinas-de-cafe",
+    title="Máquinas de café para oficina en comodato, CDMX",
+    h1="Máquinas de café para oficina en CDMX y Estado de México",
+    desc="Máquina de café Necta Opera para oficinas, fábricas, clínicas y hoteles en CDMX y Estado de México. Café de grano molido al momento. Comodato, renta o venta.",
+    intro="La Necta Opera prepara café de grano molido al momento y otras bebidas calientes en una sola máquina. En comodato te la instalamos sin costo y nosotros la surtimos y le damos mantenimiento; también la puedes rentar o comprar nueva.",
+    bebidas=["Espresso", "Americano", "Capuchino", "Latte", "Chocolate", "Té"],
+    razones=[
+        ("ti-coffee", "Café de grano, recién molido", "Muele el grano para cada taza: espresso, americano, capuchino y latte con sabor de cafetería, sin salir de tu edificio."),
+        ("ti-clock-24", "Lista a cualquier hora", "Tu equipo y tus visitas se sirven solos, sin preparar café a mano ni lavar jarras."),
+        ("ti-gift", "Sin costo en comodato", "La instalamos sin costo; nosotros la surtimos y le damos mantenimiento. Tu empresa solo aporta el espacio."),
+        ("ti-adjustments", "20 bebidas a un botón", "Teclado con 20 selecciones directas, pantalla y sensor que detecta el vaso antes de servir."),
+    ],
+    ficha=[
+        ("Marca", "Necta, marca italiana del grupo Evoca"),
+        ("Bebidas", "Espresso, americano, capuchino, latte, chocolate y té"),
+        ("Café", "De grano, molido al momento para cada taza"),
+        ("Selecciones", "20 directas, con teclado iluminado y pantalla"),
+        ("Medidas", "1.83 m de alto, 60 cm de ancho y 74 cm de fondo"),
+        ("Modalidades", "Comodato, renta o venta de equipo nuevo"),
+    ],
+    sectores=["corporativos", "fabricas", "clinicas-y-hospitales", "hoteles", "agencias-automotrices"],
+    preguntas=[
+        ("¿Qué bebidas prepara la máquina de café?",
+         "La Necta Opera prepara <strong>espresso, americano, capuchino, latte, chocolate y té</strong>. El café es de grano y se muele al momento para cada taza."),
+        ("¿Qué espacio necesita?",
+         "Mide <strong>1.83 m de alto, 60 cm de ancho y 74 cm de fondo</strong>. Antes de instalarla revisamos contigo el lugar y la conexión eléctrica."),
+    ],
+    msg="Hola, me interesa la máquina de café Necta Opera para mi empresa",
+)
+
+
+def pagina_cafe(publicados) -> str:
+    c = CAFE
+    url = f"{SITIO}/{c['slug']}/"
+    title = f"{c['title']} | Vending Solutions México"
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": c["h1"],
+                "serviceType": "Máquinas de café para oficina",
+                "description": c["desc"],
+                "url": url,
+                "areaServed": ["Ciudad de México", "Estado de México"],
+                "provider": {"@type": "LocalBusiness", "name": "Vending Solutions México", "url": f"{SITIO}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITIO}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Máquinas de café", "item": url},
+                ],
+            },
+        ],
+    }
+    ld_txt = "\n".join("  " + l for l in json.dumps(ld, ensure_ascii=False, indent=2).split("\n"))
+    m = c["msg"]
+    bebidas = "".join(f"<li>{e(b)}</li>" for b in c["bebidas"])
+    razones = "\n".join(
+        f"""      <div class="reason">
+        <div class="reason-icon"><i class="ti {ic}"></i></div>
+        <h3>{e(t)}</h3>
+        <p>{e(p)}</p>
+      </div>""" for ic, t, p in c["razones"])
+    ficha = "\n".join(f"        <div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in c["ficha"])
+    por_slug = {x["slug"]: x for x in publicados}
+    donde = "\n".join(
+        f'      <a href="/sectores/{x["slug"]}/"><i class="ti {x["icono"]}"></i> {e(x["nombre"])}</a>'
+        for x in (por_slug[k] for k in c["sectores"] if k in por_slug))
+    preguntas = "\n".join(
+        f"""      <details>
+        <summary>{e(q)} <i class="ti ti-plus" aria-hidden="true"></i></summary>
+        <p>{a}</p>
+      </details>""" for q, a in c["preguntas"] + PREGUNTAS)
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(c['desc'])}" />
+  <link rel="canonical" href="{url}" />
+  <meta name="theme-color" content="#0D2472" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+
+  <!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Vending Solutions México" />
+  <meta property="og:title" content="{e(c['h1'])} — Vending Solutions México" />
+  <meta property="og:description" content="{e(c['desc'])}" />
+  <meta property="og:url" content="{url}" />
+  <meta property="og:image" content="{SITIO}/img/og/{c['slug']}.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos para Google: servicio y ruta de navegación -->
+  <script type="application/ld+json">
+{ld_txt}
+  </script>
+
+{GA_HEAD}  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/sectores.css" />
+  <link rel="stylesheet" href="/css/animaciones.css" />
+  <script src="/js/animaciones.js" defer></script>
+</head>
+<body>
+
+{nav()}
+
+<header class="s-hero">
+  <div class="s-hero-inner">
+    <div>
+      <nav class="crumbs" aria-label="Ruta de navegación">
+        <ol><li><a href="/">Inicio</a></li><li><a href="/#maquinas">Máquinas</a></li><li aria-current="page">Máquinas de café</li></ol>
+      </nav>
+      <div class="s-badge"><i class="ti ti-coffee"></i> Nuevo · CDMX y Estado de México</div>
+      <h1>{e(c['h1'])}</h1>
+      <p class="lead">{e(c['intro'])}</p>
+      <ul class="cafe-bebidas" aria-label="Bebidas que prepara">{bebidas}</ul>
+      <div class="s-btns">
+        <a href="#contacto" class="btn-yellow">Cotizar gratis</a>
+        <a href="{wa(m)}" target="_blank" rel="noopener" class="btn-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
+      </div>
+      <div class="s-trust">
+        <span><i class="ti ti-check"></i> Comodato sin inversión</span>
+        <span><i class="ti ti-check"></i> Renta y venta con factura</span>
+        <span><i class="ti ti-check"></i> Instalación en menos de 48 h hábiles</span>
+      </div>
+    </div>
+    <div class="s-photo s-cafe">
+      <img src="/img/necta-opera.webp" alt="Máquina de café Necta Opera" width="358" height="1032" />
+      <span class="m-brand">NECTA</span><span class="m-new">NUEVA</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">CAFÉ EN TU EMPRESA</p>
+      <h2 class="section-title">¿Por qué una máquina de café?</h2>
+    </div>
+    <div class="reasons">
+{razones}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">LA MÁQUINA</p>
+      <h2 class="section-title">Necta Opera</h2>
+      <p class="section-desc">Equipo nuevo de la marca italiana Necta. Te ayudamos a ver si es la adecuada para tu espacio y tu gente.</p>
+    </div>
+    <div class="cafe-ficha">
+      <div class="cafe-ficha-foto"><img src="/img/necta-opera.webp" alt="Necta Opera de frente" width="358" height="1032" loading="lazy" /></div>
+      <dl>
+{ficha}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">MODALIDADES</p>
+      <h2 class="section-title">Elige cómo quieres tu máquina de café</h2>
+    </div>
+    <div class="modes">
+      <div class="mode featured">
+        <i class="ti ti-gift mode-icon"></i>
+        <h3>Comodato</h3>
+        <p class="sub">Sin inversión</p>
+        <p>Instalamos la máquina sin costo; nosotros la surtimos y le damos mantenimiento. Tú solo aportas el espacio. Sin contrato forzoso.</p>
+        <a href="{wa('Hola, me interesa la máquina de café Necta Opera en comodato')}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
+      </div>
+      <div class="mode">
+        <i class="ti ti-calendar-repeat mode-icon"></i>
+        <h3>Renta</h3>
+        <p class="sub">Pago mensual fijo</p>
+        <p>Rentas el equipo y tu empresa lo opera: lo surtes y decides qué bebidas ofrecer y a qué precio. Sin contrato forzoso.</p>
+        <a href="{wa('Hola, quiero cotizar la renta de la máquina de café Necta Opera')}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
+      </div>
+      <div class="mode">
+        <i class="ti ti-shopping-bag mode-icon"></i>
+        <h3>Venta</h3>
+        <p class="sub">Equipo propio</p>
+        <p>Compras la máquina nueva. Si lo necesitas, te damos el mantenimiento y el surtido con costo aparte.</p>
+        <a href="{wa('Hola, quiero cotizar la compra de la máquina de café Necta Opera')}" target="_blank" rel="noopener" class="mode-wa"><i class="ti ti-brand-whatsapp"></i> Preguntar por WhatsApp</a>
+      </div>
+    </div>
+    <p class="modes-note">En las tres: instalación en menos de 48 horas hábiles y factura CFDI. <a href="/guias/comodato-renta-o-compra/">¿Cuál te conviene? Lee la guía</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">DÓNDE FUNCIONA</p>
+      <h2 class="section-title">Café para oficinas, plantas y salas de espera</h2>
+      <p class="section-desc">Mira cómo funciona en tu tipo de negocio.</p>
+    </div>
+    <div class="others">
+{donde}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="clients-line"><strong>Más de 50 clientes en CDMX</strong> ya tienen nuestras máquinas, entre ellos El Palacio de Hierro, WolfSellers y el Club de Golf La Hacienda. <a href="/#clientes">Conoce a nuestros clientes</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">PREGUNTAS FRECUENTES</p>
+      <h2 class="section-title">Lo que más nos preguntan</h2>
+    </div>
+    <div class="faq">
+{preguntas}
+    </div>
+    <p class="more-link"><a href="/#faq">Ver todas las preguntas</a></p>
+  </div>
+</section>
+
+{bloque_contacto("Cotiza tu máquina de café", "máquina de café Necta Opera", "sector", "Máquina de café", m)}
+
+<div class="cta">
+  <h2>¿Listo para tener café de grano en tu empresa?</h2>
   <p>En comodato: instalación gratuita en menos de 48 horas hábiles, sin contrato forzoso y sin inversión.</p>
   <div class="s-btns">
     <a href="#contacto" class="btn-yellow">Solicitar cotización gratis</a>
@@ -1264,6 +1556,7 @@ def imagenes_og(publicados):
     sub = "Comodato sin inversión · Renta · Venta"
     piezas = [(s["slug"], "MÁQUINAS VENDING PARA", s["nombre"], f"sectores/{s['foto']}", "cover", sub) for s in publicados]
     piezas += [(f"guia-{g['slug']}", "GUÍA", g["og_titulo"], g["og_foto"], g["og_ajuste"], "CDMX y Estado de México") for g in GUIAS]
+    piezas.append((CAFE["slug"], "NUEVO · MÁQUINA DE CAFÉ", "Café de grano para tu oficina", "necta-opera.webp", "contain", "Necta Opera · Comodato, renta o venta"))
     piezas.append(("guias", "GUÍAS", "Para elegir tu máquina vending", "jofemar-vision-plus.webp", "contain", "Comodato, renta, compra y escuelas"))
     destino = RAIZ / "img" / "og"
     destino.mkdir(parents=True, exist_ok=True)
@@ -1285,6 +1578,7 @@ def imagenes_og(publicados):
 # ---------------------------------------------------------------- mapa del sitio
 def mapa_del_sitio(publicados) -> str:
     urls = [("/", FECHA, "weekly", "1.0")]
+    urls.append((f"/{CAFE['slug']}/", FECHA_CAFE, "monthly", "0.9"))
     urls += [(f"/sectores/{s['slug']}/", FECHA, "monthly", "0.8") for s in publicados]
     urls.append(("/guias/", FECHA, "monthly", "0.7"))
     urls += [(f"/guias/{g['slug']}/", FECHA, "monthly", "0.7") for g in GUIAS]
@@ -1305,12 +1599,16 @@ def mapa_del_sitio(publicados) -> str:
 def main():
     publicados = [s for s in SECTORES if s["publicar"]]
     (RAIZ / "css").mkdir(exist_ok=True)
-    (RAIZ / "css" / "sectores.css").write_text(CSS_BASE + CSS_GUIAS + iconos_desde_index() + CSS_RESPONSIVE + CSS_GUIAS_RESPONSIVE, encoding="utf-8")
+    (RAIZ / "css" / "sectores.css").write_text(CSS_BASE + CSS_GUIAS + iconos_desde_index() + CSS_RESPONSIVE + CSS_GUIAS_RESPONSIVE + CSS_CAFE, encoding="utf-8")
     for s in publicados:
         d = RAIZ / "sectores" / s["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(pagina(s, publicados), encoding="utf-8")
         print("ok", f"sectores/{s['slug']}/index.html")
+    d = RAIZ / CAFE["slug"]
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(pagina_cafe(publicados), encoding="utf-8")
+    print("ok", f"{CAFE['slug']}/index.html")
     (RAIZ / "guias").mkdir(exist_ok=True)
     (RAIZ / "guias" / "index.html").write_text(pagina_guias(publicados), encoding="utf-8")
     print("ok guias/index.html")

@@ -334,3 +334,29 @@ footer { background: #060e2e; color: rgba(255,255,255,0.55); padding: 3.5rem 2re
   .g-cta-box { padding: 1.5rem; }
   .g-cta-box .s-btns { width: 100%; }
 }
+
+/* Página de máquinas de café */
+.s-photo.s-cafe { position: relative; height: 470px; border-radius: var(--radius); background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF4EA 55%, #F1E2CC 100%); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.s-photo.s-cafe img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; padding: 34px 20px 58px; border-radius: 0; box-shadow: none; mix-blend-mode: multiply; }
+.s-cafe .m-brand { position: absolute; top: 14px; left: 14px; background: var(--blue-dark); color: white; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 99px; }
+.cafe-bebidas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: -0.5rem 0 1.6rem; }
+.cafe-bebidas li { font-size: 13.5px; font-weight: 700; color: #FCE7C8; background: rgba(255,255,255,0.08); border: 1px solid rgba(243,201,142,0.45); padding: 6px 14px; border-radius: 99px; }
+.cafe-ficha { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: center; max-width: 900px; margin: 0 auto; background: white; border: 1px solid #EAD7BF; border-radius: var(--radius); padding: 2rem 2.25rem; box-shadow: 0 18px 50px rgba(120,72,28,0.10); }
+.cafe-ficha-foto { height: 380px; border-radius: var(--radius-sm); background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF4EA 60%, #F1E2CC 100%); display: flex; align-items: center; justify-content: center; }
+.cafe-ficha-foto img { height: 340px; width: auto; mix-blend-mode: multiply; }
+.cafe-ficha dl { display: grid; gap: 0; }
+.cafe-ficha dl div { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+.cafe-ficha dl div:last-child { border-bottom: none; }
+.cafe-ficha dt { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #8A4B1C; padding-top: 2px; }
+.cafe-ficha dd { font-size: 15px; color: var(--text); line-height: 1.55; }
+.m-mas { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #8A4B1C; margin: -0.5rem 0 1rem; }
+.m-mas:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .s-photo.s-cafe { height: 380px; max-width: 520px; width: 100%; }
+  .cafe-ficha { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.25rem; }
+  .cafe-ficha-foto { height: 300px; }
+  .cafe-ficha-foto img { height: 270px; }
+}
+@media (max-width: 600px) {
+  .cafe-ficha dl div { grid-template-columns: 1fr; gap: 0.2rem; }
+}
