@@ -93,6 +93,7 @@ SECTORES = [
             PAGO,
         ],
         maquinas=["hibou52", "jofemar", "hiboupro"],
+        cafe="Café recién molido para tu equipo sin salir de la oficina: espresso, americano, capuchino, latte, chocolate y té.",
         msg="Hola, me interesa una máquina vending para mi oficina",
     ),
     dict(
@@ -109,6 +110,7 @@ SECTORES = [
             PAGO,
         ],
         maquinas=["vendo821", "amscombo", "hibou52"],
+        cafe="Café caliente para cada turno, cerca del área de trabajo: espresso, americano, capuchino, latte, chocolate y té.",
         msg="Hola, me interesa una máquina vending para una planta o fábrica",
     ),
     dict(
@@ -144,6 +146,7 @@ SECTORES = [
             PAGO,
         ],
         maquinas=["coollocker", "hiboupro", "hibou52"],
+        cafe="Café y bebidas calientes a cualquier hora para el personal y para quienes esperan: espresso, americano, capuchino, latte, chocolate y té.",
         msg="Hola, me interesa una máquina vending para una clínica u hospital",
     ),
     dict(
@@ -176,6 +179,7 @@ SECTORES = [
             PAGO,
         ],
         maquinas=["coollocker", "amscombo", "hiboupro"],
+        cafe="Café y bebidas calientes a cualquier hora para huéspedes y personal: espresso, americano, capuchino, latte, chocolate y té.",
         msg="Hola, me interesa una máquina vending para un hotel",
     ),
     dict(
@@ -208,6 +212,7 @@ SECTORES = [
             PAGO,
         ],
         maquinas=["amscombo", "hibou52", "vendo821"],
+        cafe="Buen café para tus clientes mientras esperan su auto: espresso, americano, capuchino, latte, chocolate y té.",
         msg="Hola, me interesa una máquina vending para una agencia automotriz",
     ),
 ]
@@ -338,6 +343,16 @@ nav.top { background: white; border-bottom: 1px solid var(--border); position: s
 .machine-cta a:first-child { flex: 1; text-align: center; background: var(--blue-mid); color: white; padding: 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; }
 .machine-cta a:first-child:hover { background: var(--blue-dark); }
 .machine-cta .m-wa { background: #25D366; color: white; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 16px; display: flex; align-items: center; }
+.machine-feature { grid-column: 1 / -1; flex-direction: row; border-color: #EAD7BF; box-shadow: 0 18px 50px rgba(120,72,28,0.10); }
+.machine-feature .machine-photo { flex: 0 0 30%; height: auto; min-height: 340px; background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF4EA 55%, #F1E2CC 100%); }
+.machine-feature .machine-photo img { position: absolute; inset: 0; padding: 40px 16px 50px; mix-blend-mode: multiply; }
+.machine-feature .m-type { color: #8A4B1C; border-color: #EAD7BF; }
+.m-new { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: linear-gradient(100deg, #9A5524, #D9954F); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 5px 14px; border-radius: 99px; box-shadow: 0 6px 18px rgba(154,85,36,0.35); }
+.machine-feature .machine-body { justify-content: center; padding: 1.75rem 2rem; }
+.m-kicker { display: flex; align-items: center; gap: 6px; font-size: 12px !important; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #8A4B1C !important; margin-bottom: 0.4rem !important; flex: none !important; }
+.machine-feature .machine-body h3 { font-size: 22px; }
+.machine-feature .machine-body p:not(.m-kicker) { font-size: 15px; flex: none; }
+.machine-feature .machine-cta { max-width: 420px; }
 .more-link { text-align: center; margin-top: 1.75rem; font-size: 14px; }
 .more-link a { color: var(--blue-mid); font-weight: 700; text-decoration: underline; }
 
@@ -516,6 +531,9 @@ CSS_RESPONSIVE = r"""
   .s-hero-inner { grid-template-columns: 1fr; gap: 2rem; }
   .s-photo { max-width: 520px; }
   .machines { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+  .machine-feature { flex-direction: column; }
+  .machine-feature .machine-photo { flex: none; min-height: 0; height: 320px; }
+  .machine-feature .machine-body { padding: 1.4rem; }
   .modes { grid-template-columns: 1fr; max-width: 460px; }
   .steps { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
   .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -772,7 +790,24 @@ def pagina(s, publicados) -> str:
           </div>
         </div>
       </div>""")
+    if s.get("cafe"):
+        maqs.insert(0, f"""      <div class="machine machine-feature">
+        <div class="machine-photo">
+          <img src="/img/necta-opera.webp" alt="Máquina de café Necta Opera" width="358" height="1032" loading="lazy" />
+          <span class="m-brand">NECTA</span><span class="m-type">CAFÉ</span><span class="m-new">NUEVA</span>
+        </div>
+        <div class="machine-body">
+          <p class="m-kicker"><i class="ti ti-coffee"></i> Novedad · Máquina de café</p>
+          <h3>Necta Opera</h3>
+          <p>{e(s["cafe"])} De la marca italiana Necta, en comodato, renta o venta.</p>
+          <div class="machine-cta">
+            <a href="#contacto">Solicitar cotización</a>
+            <a href="{wa('Hola, me interesa la máquina de café Necta Opera para ' + nombre.lower())}" target="_blank" rel="noopener" class="m-wa" aria-label="Preguntar por WhatsApp por la máquina de café Necta Opera"><i class="ti ti-brand-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>""")
     maqs = "\n".join(maqs)
+    marcas = "Hibou, AMS, Jofemar, IMP, Vendo y Necta" if s.get("cafe") else "Hibou, AMS, Jofemar, IMP y Vendo"
 
     nota = f'\n    <p class="s-note"><i class="ti ti-file-invoice"></i> <span>{s["nota"]}</span></p>' if s.get("nota") else ""
 
@@ -870,7 +905,7 @@ def pagina(s, publicados) -> str:
     <div class="section-head">
       <p class="eyebrow">MÁQUINAS RECOMENDADAS</p>
       <h2 class="section-title">Los equipos que mejor funcionan aquí</h2>
-      <p class="section-desc">Equipos nuevos de Hibou, AMS, Jofemar, IMP y Vendo. Te ayudamos a elegir el modelo según tu espacio y tu gente.</p>
+      <p class="section-desc">Equipos nuevos de {marcas}. Te ayudamos a elegir el modelo según tu espacio y tu gente.</p>
     </div>
     <div class="machines">
 {maqs}
