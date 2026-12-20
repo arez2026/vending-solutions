@@ -70,14 +70,21 @@
   .step p { font-size: 10px; color: var(--muted); line-height: 1.45; }
 
   /* CATÁLOGO */
-  .catalog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .catalog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
   .machine { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-  .machine .ph { height: 1.3in; background: #F3F4F6; display: flex; align-items: center; justify-content: center; padding: 8px; }
+  .machine .ph { height: 0.95in; background: #F3F4F6; display: flex; align-items: center; justify-content: center; padding: 8px; }
   .machine .ph img { max-height: 100%; max-width: 100%; object-fit: contain; }
   .machine .b { padding: 10px 12px 12px; }
   .machine .brand { font-size: 8.5px; font-weight: 800; letter-spacing: 1px; color: var(--mid); }
   .machine h4 { font-size: 12px; font-weight: 800; color: var(--dark); margin: 2px 0 3px; }
   .machine p { font-size: 9.5px; color: var(--muted); line-height: 1.45; }
+  .machine.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25in 1fr; border-color: #EAD7BF; background: linear-gradient(90deg, #FBF4EA, #fff 45%); }
+  .machine.feature .ph { height: 1.05in; background: radial-gradient(circle at 50% 45%, #fff 0%, #FBF4EA 55%, #F1E2CC 100%); }
+  .machine.feature .ph img { mix-blend-mode: multiply; }
+  .machine.feature .b { display: flex; flex-direction: column; justify-content: center; padding: 10px 16px; }
+  .machine.feature .brand { color: #8A4B1C; }
+  .tag-nueva { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: #9A5524; color: #fff; font-size: 7.5px; letter-spacing: 1.5px; vertical-align: 1px; }
+  .machine .drinks { margin-top: 5px; font-size: 9.5px; font-weight: 700; color: #6B3A16; }
 
   .clients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
   .client { border: 1px solid var(--border); border-radius: 12px; height: 0.8in; display: flex; align-items: center; justify-content: center; padding: 10px; }
@@ -105,7 +112,7 @@
   <div class="cover-body">
     <div>
       <h1>Máquinas vending para tu <span>empresa o corporativo</span></h1>
-      <p class="sub">Distribuimos e instalamos máquinas de botana mixta y refrigerada en tu empresa. En comodato sin inversión, en renta o en venta, con factura.</p>
+      <p class="sub">Distribuimos e instalamos máquinas de botana mixta, refrigerada y de café en tu empresa. En comodato sin inversión, en renta o en venta, con factura.</p>
       <div class="cover-points">
         <div><b>✓</b> Comodato sin inversión</div>
         <div><b>✓</b> Mantenimiento en comodato</div>
@@ -119,12 +126,12 @@
   </div>
   <div class="cover-stats">
     <div><strong>+50</strong><span>clientes satisfechos</span></div>
-    <div><strong>6</strong><span>modelos de máquina</span></div>
+    <div><strong>7</strong><span>modelos de máquina</span></div>
     <div><strong>3</strong><span>modalidades: comodato, renta y venta</span></div>
   </div>
   <div class="about">
     <h3>Quiénes somos</h3>
-    <p>Vending Solutions México es una empresa distribuidora de máquinas expendedoras para negocios y corporativos. Trabajamos con equipos de marcas líderes como Hibou, AMS, Jofemar y Vendo, y en comodato nos encargamos de toda la operación —instalación, surtido y mantenimiento— para que tus colaboradores tengan snacks y bebidas a la mano sin que tu empresa se preocupe por nada.</p>
+    <p>Vending Solutions México es una empresa distribuidora de máquinas expendedoras para negocios y corporativos. Trabajamos con equipos de marcas líderes como Hibou, AMS, Jofemar, Vendo y Necta, y en comodato nos encargamos de toda la operación —instalación, surtido y mantenimiento— para que tus colaboradores tengan snacks, bebidas y café a la mano sin que tu empresa se preocupe por nada.</p>
   </div>
   <div class="foot"><span>vendingsolutions.mx</span><span>01</span></div>
 </section>
@@ -185,8 +192,9 @@
 <section class="page pad">
   <p class="eyebrow">CATÁLOGO</p>
   <h2>Nuestras máquinas</h2>
-  <p class="lead">Equipos de marcas líderes, disponibles en comodato, renta o venta.</p>
+  <p class="lead">Equipos de marcas líderes, y ahora también máquinas de café, disponibles en comodato, renta o venta.</p>
   <div class="catalog">
+    <div class="machine feature"><div class="ph"><img src="../img/necta-opera.webp" alt="" /></div><div class="b"><div class="brand">NECTA · MÁQUINA DE CAFÉ <span class="tag-nueva">NUEVA</span></div><h4>Opera</h4><p>Café de grano molido al momento y otras bebidas calientes en una sola máquina, con 20 selecciones directas. En comodato, renta o venta.</p><p class="drinks">Espresso · Americano · Capuchino · Latte · Chocolate · Té</p></div></div>
     <div class="machine"><div class="ph"><img src="../img/hibou-52-mixta.webp" alt="" /></div><div class="b"><div class="brand">HIBOU</div><h4>Hibou 52 Mixta</h4><p>Snacks con 52 posiciones. Ideal para oficinas de cualquier tamaño.</p></div></div>
     <div class="machine"><div class="ph"><img src="../img/hibou-pro-refrigerada.webp" alt="" /></div><div class="b"><div class="brand">HIBOU</div><h4>Hibou Pro + Touch 22"</h4><p>Refrigerada con pantalla táctil para bebidas, lácteos y frescos.</p></div></div>
     <div class="machine"><div class="ph"><img src="../img/ams-combo-39.webp" alt="" /></div><div class="b"><div class="brand">AMS</div><h4>Combo 39"</h4><p>Snacks y bebidas en un solo equipo de alta capacidad.</p></div></div>

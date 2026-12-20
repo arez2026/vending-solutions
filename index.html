@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vending Solutions México — Máquinas vending para empresas y corporativos</title>
-  <meta name="description" content="Máquinas vending de botana mixta y refrigerada para empresas en CDMX: en comodato, con instalación, mantenimiento y surtido sin costo, o en renta y venta." />
+  <meta name="description" content="Máquinas vending de botana mixta, refrigerada y de café para empresas en CDMX: en comodato, con instalación, mantenimiento y surtido sin costo, o en renta y venta." />
   <link rel="canonical" href="https://vendingsolutions.mx/" />
   <meta name="theme-color" content="#0D2472" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="Vending Solutions México" />
   <meta property="og:title" content="Vending Solutions México — Máquinas vending para tu empresa" />
-  <meta property="og:description" content="En comodato instalamos máquinas de botana mixta y refrigerada en tu empresa sin inversión, con mantenimiento y surtido incluidos. También renta y venta. CDMX y área metropolitana." />
+  <meta property="og:description" content="En comodato instalamos máquinas de botana mixta, refrigerada y de café en tu empresa sin inversión, con mantenimiento y surtido incluidos. También renta y venta. CDMX y área metropolitana." />
   <meta property="og:url" content="https://vendingsolutions.mx/" />
   <meta property="og:image" content="https://vendingsolutions.mx/img/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -29,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Vending Solutions México",
-    "description": "Distribuidores de máquinas vending de botana mixta y refrigerada para negocios y corporativos.",
+    "description": "Distribuidores de máquinas vending de botana mixta, refrigerada y de café para negocios y corporativos.",
     "url": "https://vendingsolutions.mx/",
     "logo": "https://vendingsolutions.mx/img/logo.png",
     "image": "https://vendingsolutions.mx/img/og-image.jpg",
@@ -308,6 +308,31 @@
     .btn-catalog-wa { background: #25D366; color: white; border: none; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 16px; cursor: pointer; transition: opacity 0.2s; display: flex; align-items: center; }
     .btn-catalog-wa:hover { opacity: 0.85; }
 
+    /* MÁQUINA DE CAFÉ DESTACADA (Necta Opera) */
+    #cafe { scroll-margin-top: 120px; }
+    .catalog-feature { grid-column: 1 / -1; flex-direction: row; border: 1px solid #EAD7BF; box-shadow: 0 18px 50px rgba(120,72,28,0.10); }
+    .catalog-feature .catalog-photo { flex: 0 0 34%; height: auto; min-height: 440px; background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FBF4EA 55%, #F1E2CC 100%); }
+    .catalog-feature .catalog-photo img { position: absolute; inset: 0; padding: 46px 20px 54px; mix-blend-mode: multiply; }
+    .catalog-feature .catalog-type-badge { color: #8A4B1C; border-color: #EAD7BF; }
+    .catalog-new { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: linear-gradient(100deg, #9A5524 0%, #D9954F 45%, #F3C98E 50%, #D9954F 55%, #9A5524 100%); background-size: 250% 100%; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 2px; padding: 6px 16px; border-radius: 99px; box-shadow: 0 6px 18px rgba(154,85,36,0.35); white-space: nowrap; }
+    .catalog-feature .catalog-body { padding: 2rem 2.25rem; justify-content: center; }
+    .catalog-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px !important; font-weight: 800; letter-spacing: 1.5px; color: #8A4B1C !important; text-transform: uppercase; margin-bottom: 0.5rem !important; flex: none !important; }
+    .catalog-feature .catalog-body h3 { font-size: clamp(22px, 2.4vw, 28px); }
+    .catalog-feature .catalog-body > p:not(.catalog-kicker) { font-size: 15px; flex: none; }
+    .catalog-drinks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.25rem; padding: 0; }
+    .catalog-drinks li { background: #FBF4EA; border: 1px solid #EAD7BF; color: #6B3A16; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; }
+    .catalog-feature .catalog-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+    .catalog-feature .catalog-cta { max-width: 520px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .catalog-new { animation: vs-brillo 3.2s ease-in-out infinite; }
+      @keyframes vs-brillo { 0%, 35% { background-position: 100% 0; } 65%, 100% { background-position: 0 0; } }
+    }
+    @media (max-width: 640px) {
+      .catalog-feature { flex-direction: column; }
+      .catalog-feature .catalog-photo { flex: none; min-height: 0; height: 340px; }
+      .catalog-feature .catalog-body { padding: 1.5rem; }
+    }
+
     /* PROVEEDOR BANNER */
     .proveedor-banner {
       background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
@@ -537,6 +562,7 @@
     .ti-star{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245'/%3E%3C/svg%3E")}
     .ti-temperature-minus{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M8 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5'/%3E%3Cpath d='M8 9l4 0'/%3E%3Cpath d='M16 9l6 0'/%3E%3C/svg%3E")}
     .ti-tools{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4'/%3E%3Cpath d='M14.5 5.5l4 4'/%3E%3Cpath d='M12 8l-5 -5l-4 4l5 5'/%3E%3Cpath d='M7 8l-1.5 1.5'/%3E%3Cpath d='M16 12l5 5l-4 4l-5 -5'/%3E%3Cpath d='M16 17l-1.5 1.5'/%3E%3C/svg%3E")}
+    .ti-coffee{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1'/%3E%3Cpath d='M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2'/%3E%3Cpath d='M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2'/%3E%3Cpath d='M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5z'/%3E%3Cpath d='M16.746 16.726a3 3 0 1 0 .252 -5.555'/%3E%3C/svg%3E")}
     .ti-x{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M18 6l-12 12'/%3E%3Cpath d='M6 6l12 12'/%3E%3C/svg%3E")}
     .ti-book{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0'/%3E%3Cpath d='M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0'/%3E%3Cpath d='M3 6l0 13'/%3E%3Cpath d='M12 6l0 13'/%3E%3Cpath d='M21 6l0 13'/%3E%3C/svg%3E")}
     .ti-help-circle{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E  %3Cpath d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/%3E%3Cpath d='M12 16v.01'/%3E%3Cpath d='M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483'/%3E%3C/svg%3E")}
@@ -662,6 +688,8 @@
   <!-- Animaciones al hacer scroll (compartidas con sectores y guías) -->
   <link rel="stylesheet" href="/css/animaciones.css" />
   <script src="/js/animaciones.js" defer></script>
+<!-- Anuncio sorpresa: máquina de café Necta Opera (carga sus estilos solo si sale) -->
+<script src="/js/novedad.js" defer></script>
 </head>
 <body>
 
@@ -705,7 +733,7 @@
     <div class="hero-left">
       <div class="hero-badge"><i class="ti ti-map-pin" style="font-size:12px"></i> CDMX y Área Metropolitana</div>
       <h1>Máquinas vending para tu <span>empresa o corporativo</span></h1>
-      <p class="hero-desc">Distribuimos e instalamos máquinas de botana mixta y refrigerada en tu empresa. En comodato sin inversión, en renta o en venta, con factura.</p>
+      <p class="hero-desc">Distribuimos e instalamos máquinas de botana mixta, refrigerada y de café en tu empresa. En comodato sin inversión, en renta o en venta, con factura.</p>
       <div class="hero-btns">
         <a href="#contacto" class="btn-hero-primary"><span class="btn-txt-lg">Solicitar cotización gratis</span><span class="btn-txt-sm">Cotizar gratis</span></a>
         <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20una%20máquina%20vending" target="_blank" rel="noopener" class="btn-hero-wa"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
@@ -750,7 +778,7 @@
       <div class="stat-label">Clientes satisfechos</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">6</div>
+      <div class="stat-num">7</div>
       <div class="stat-label">Modelos de máquina</div>
     </div>
     <div class="stat-item">
@@ -781,9 +809,36 @@
     <div class="section-head">
       <p class="eyebrow">CATÁLOGO DE PRODUCTOS</p>
       <h2 class="section-title">Nuestras máquinas vending</h2>
-      <p class="section-desc">Equipos de las mejores marcas del mundo. En comodato te los instalamos sin costo, con surtido y mantenimiento incluidos; también en renta o venta.</p>
+      <p class="section-desc">Equipos de las mejores marcas del mundo, y ahora también máquinas de café. En comodato te los instalamos sin costo, con surtido y mantenimiento incluidos; también en renta o venta.</p>
     </div>
     <div class="catalog-grid">
+
+      <div class="catalog-card catalog-feature" id="cafe">
+        <div class="catalog-photo">
+          <img src="img/necta-opera.webp" alt="Máquina de café Necta Opera" loading="lazy" width="358" height="1032" />
+          <span class="catalog-brand-badge">NECTA</span>
+          <span class="catalog-type-badge">CAFÉ</span>
+          <span class="catalog-new">NUEVA</span>
+        </div>
+        <div class="catalog-body">
+          <p class="catalog-kicker"><i class="ti ti-coffee"></i> Novedad · Máquinas de café</p>
+          <h3>Opera — máquina de café</h3>
+          <p>Café de grano molido al momento y otras bebidas calientes en una sola máquina, de la marca italiana Necta. Ideal para oficinas, fábricas, clínicas y salas de espera.</p>
+          <ul class="catalog-drinks" aria-label="Bebidas que prepara">
+            <li>Espresso</li><li>Americano</li><li>Capuchino</li><li>Latte</li><li>Chocolate</li><li>Té</li>
+          </ul>
+          <div class="catalog-specs">
+            <div class="catalog-spec"><i class="ti ti-coffee"></i> Café de grano</div>
+            <div class="catalog-spec"><i class="ti ti-adjustments"></i> 20 selecciones directas</div>
+            <div class="catalog-spec"><i class="ti ti-check"></i> Comodato, renta o venta</div>
+            <div class="catalog-spec"><i class="ti ti-shield-check"></i> Instalación en 48 h</div>
+          </div>
+          <div class="catalog-cta">
+            <a href="#contacto" class="btn-catalog-primary">Solicitar cotización</a>
+            <a href="https://wa.me/525580387757?text=Hola,%20me%20interesa%20la%20máquina%20de%20café%20Necta%20Opera" target="_blank" rel="noopener" class="btn-catalog-wa" aria-label="Preguntar por WhatsApp por la máquina de café Necta Opera"><i class="ti ti-brand-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
 
       <div class="catalog-card">
         <div class="catalog-photo">
@@ -924,7 +979,7 @@
 <!-- CATÁLOGO COMPLETO -->
 <div class="proveedor-banner">
   <div class="container">
-    <p>Equipos nuevos de Hibou, AMS, Jofemar y Vendo</p>
+    <p>Equipos nuevos de Hibou, AMS, Jofemar, Vendo y Necta</p>
     <h3>¿Buscas otro modelo? Pídenos el catálogo completo</h3>
     <a href="https://wa.me/525580387757?text=Hola,%20quiero%20el%20catálogo%20completo%20de%20máquinas%20vending" target="_blank" rel="noopener" class="proveedor-wa"><i class="ti ti-brand-whatsapp"></i> Pedir catálogo por WhatsApp</a>
   </div>
@@ -970,7 +1025,7 @@
         <div class="plan-icon"><i class="ti ti-shopping-bag"></i></div>
         <h3>Venta</h3>
         <p class="plan-sub">Equipo propio</p>
-        <p>Adquiere tu máquina nueva de marcas líderes como Hibou, AMS, Jofemar y Vendo, con asesoría para elegir el modelo ideal y, si lo necesitas, mantenimiento y surtido con costo aparte.</p>
+        <p>Adquiere tu máquina nueva de marcas líderes como Hibou, AMS, Jofemar, Vendo y Necta, con asesoría para elegir el modelo ideal y, si lo necesitas, mantenimiento y surtido con costo aparte.</p>
         <ul class="plan-list">
           <li><i class="ti ti-check"></i> Equipo nuevo de marcas reconocidas</li>
           <li><i class="ti ti-check"></i> Te ayudamos a elegir el modelo</li>
@@ -1443,7 +1498,7 @@
   <div class="footer-top">
     <div>
       <div class="footer-logo"><img src="img/logo-sm.webp" alt="Vending Solutions México" width="144" height="52" loading="lazy" /></div>
-      <p class="footer-desc">Distribuidores de máquinas vending de botana mixta y refrigerada para negocios y corporativos en CDMX y área metropolitana.</p>
+      <p class="footer-desc">Distribuidores de máquinas vending de botana mixta, refrigerada y de café para negocios y corporativos en CDMX y área metropolitana.</p>
     </div>
     <div class="footer-col">
       <h4>Navegación</h4>

@@ -16,6 +16,8 @@ Escribe:
 Los íconos se copian de index.html para que siempre sean los mismos.
 Las animaciones (css/animaciones.css y js/animaciones.js) se escriben a mano
 y las comparten el inicio, los sectores y las guías; aquí solo se enlazan.
+El anuncio sorpresa de la máquina de café (js/novedad.js, que carga css/novedad.css) también
+se escribe a mano y solo se enlaza en las páginas de sector (no en las guías).
 Reglas de contenido: no inventar cifras, clientes ni testimonios; gratis,
 surtido y mantenimiento incluidos solo en comodato.
 """
@@ -580,7 +582,7 @@ def footer(publicados) -> str:
   <div class="footer-top">
     <div>
       <div class="footer-logo"><img src="/img/logo-sm.webp" alt="Vending Solutions México" width="144" height="52" loading="lazy" /></div>
-      <p class="footer-desc">Distribuidores de máquinas vending de botana mixta y refrigerada para negocios y corporativos en CDMX y área metropolitana.</p>
+      <p class="footer-desc">Distribuidores de máquinas vending de botana mixta, refrigerada y de café para negocios y corporativos en CDMX y área metropolitana.</p>
     </div>
     <div class="footer-col">
       <h4>Navegación</h4>
@@ -819,6 +821,7 @@ def pagina(s, publicados) -> str:
   <link rel="stylesheet" href="/css/sectores.css" />
   <link rel="stylesheet" href="/css/animaciones.css" />
   <script src="/js/animaciones.js" defer></script>
+  <script src="/js/novedad.js" defer></script>
 </head>
 <body>
 
