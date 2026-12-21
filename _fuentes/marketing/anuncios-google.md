@@ -16,7 +16,22 @@ Todo está listo para cargar en Google Ads: palabras clave, anuncios, palabras q
 | Horario de los anuncios | Lunes a sábado de 8:00 a 19:00. Domingo apagada. |
 | Grupos de anuncios | 1) Comodato para empresas · 2) Máquina de café (Necta Opera) · 3) Renta y venta |
 | Conversiones | Envío del formulario (`generate_lead`) y clic en WhatsApp (`clic_whatsapp`) |
-| Presupuesto | Empezar con el escenario más bajo durante 3 o 4 semanas (sección 6) |
+| Presupuesto | **$150 MXN diarios** (tope de $4,560 MXN al mes, más IVA), decidido por Álvaro el 2026-12-20, durante 3 o 4 semanas (sección 6) |
+
+### Estado al 2026-12-20, 17:30 (Hefesto)
+
+- **Cuenta:** Vending Solutions México, ID **834-857-0646**, dentro de la cuenta de Google de Vending. México, hora de Ciudad de México, pesos.
+- **Forma de pago:** la primera tarjeta que puso Álvaro fue rechazada. Puso otra, que quedó como principal; ya no aparece el aviso rojo de pago. No hay método alternativo.
+- **Campaña HABILITADA** (ID 24655503332): publicada en pausa y habilitada el 2026-12-20 hacia las 17:37, con el sí de Álvaro. Hoy es domingo y el horario no incluye ese día, así que los anuncios salen desde el lunes 21-dic a las 8:00, en cuanto Google los apruebe. Tiene:
+  - Búsqueda sola, maximizar clics, CDMX y Estado de México con «Presencia», lunes a viernes y sábado de 8:00 a 19:00, $150 MXN diarios;
+  - IA Max, personalización de texto, expansión de URL final, recursos creados automáticamente y concordancia amplia **apagados**;
+  - **3 grupos con las 44 palabras clave** de la sección 2 (15 + 14 + 15), cada uno con su anuncio de 15 títulos y 4 descripciones, sus rutas y su página de destino: «Comodato de máquinas vending para empresas» (inicio), «Máquina de café para oficina (Necta Opera)» (/maquinas-de-cafe/) y «Renta y venta de máquinas vending» (/#modalidades). Los 3 anuncios están «En proceso de revisión» por Google;
+  - 6 enlaces de sitio, 10 textos destacados y los fragmentos «Marcas» y «Tipos», a nivel de campaña; sin extensión de llamada ni de mensaje.
+- **Negativas:** la lista «Negativas · Vending CDMX y Edomex» (123) está ligada a la campaña; el grupo de comodato tiene sus 8 negativas y el de renta y venta sus 4 (sección 3.2).
+- **Recursos automáticos de la cuenta:** apagados los enlaces, textos destacados y extractos dinámicos, los títulos más largos, las ubicaciones (con el permiso de usar fotos del Perfil de Empresa también apagado) y las promociones. Quedan encendidas las valoraciones del vendedor (salen de reseñas reales) y las aplicaciones (no hay app). Aplicación automática de recomendaciones: apagada (0 de 20).
+- **Medición:** Analytics y Ads ya estaban vinculados, con la publicidad personalizada **inhabilitada** y el etiquetado automático activado. `clic_whatsapp` quedó como evento clave en Analytics (sin valor, una vez por sesión). En Ads se importaron `generate_lead` (categoría «Envío de formulario para clientes potenciales») y `clic_whatsapp` (categoría «Contacto»), las dos principales, recuento «Una» y sin valor. La conversión «Formulario» que Google creó solo al armar la campaña quedó como secundaria, porque depende de una etiqueta que el sitio no tiene.
+- **Avisos de la cuenta (recomendados, no obligatorios):** confirmar que no hay anuncios políticos en la UE, verificar los datos de la organización y confirmar quién paga los anuncios. Los últimos dos piden datos de la empresa: le tocan a Álvaro.
+- **Sigue:** revisar que Google apruebe los 3 anuncios. Después, Hefesto hace la revisión semanal de las primeras 4 semanas (sección 6).
 
 ---
 
@@ -425,7 +440,9 @@ Texto: hasta 25 caracteres. Cada línea de descripción: hasta 35.
 
 | Texto del enlace | Línea 1 | Línea 2 | Página |
 |---|---|---|---|
-| Cotiza por WhatsApp (19) | O llena el formulario de contacto (33) | Lunes a sábado de 9 a 18 h (26) | https://vendingsolutions.mx/#contacto |
+| Cotiza por WhatsApp (19) | O llena el formulario de contacto (33) | Respuesta a la brevedad (23) | https://vendingsolutions.mx/#contacto |
+
+La línea 2 decía «Lunes a sábado de 9 a 18 h», pero ese horario no está en el sitio; se cambió el 2026-12-20 por «Respuesta a la brevedad», que sí está.
 
 No pongas en los anuncios un enlace directo a `wa.me`: Google pide que los enlaces lleven al mismo dominio del anuncio y podría rechazarlo. Si Google rechaza este quinto enlace por ser la misma página del anuncio del grupo 1, cámbialo por https://vendingsolutions.mx/guias/.
 
@@ -519,7 +536,7 @@ Tres escenarios de presupuesto diario, para comparar con lo que diga el Planific
 - Google cobra el IVA aparte, en su factura.
 - El presupuesto es de la campaña y lo comparten los tres grupos. Si el grupo de café se lleva casi todo, se separa en su propia campaña con su propio presupuesto.
 
-**Recomendación:** empezar con el escenario **bajo** durante 3 o 4 semanas. Con esos datos se ve:
+**Decisión de Álvaro (2026-12-20): escenario bajo, $150 MXN diarios,** durante 3 o 4 semanas. Con esos datos se ve:
 
 - qué grupo trae contactos;
 - qué búsquedas hay que bloquear;
@@ -536,7 +553,7 @@ Después se decide si se sube.
 
 ## 7. Pendiente de Álvaro
 
-1. **Escenario de presupuesto:** bajo ($150 MXN diarios) para empezar, o el que elija después de ver el Planificador.
+1. **Escenario de presupuesto:** decidido el 2026-12-20, bajo ($150 MXN diarios).
 2. **Venta a emprendedores:** si también quiere venderles equipo a quienes van a poner su propio negocio de máquinas, se quitan las negativas «negocio propio», «emprender» y parecidas del grupo 3.
 3. **Cobertura del Estado de México:** la campaña cubre todo el estado. Si hay municipios lejanos donde no instala, se excluyen.
 4. **Página propia de café:** ya está hecha (https://vendingsolutions.mx/maquinas-de-cafe/); el grupo 2 la usa como destino en cuanto Álvaro apruebe publicarla.
@@ -545,12 +562,14 @@ Después se decide si se sube.
 
 ## 8. Te toca a ti, Álvaro
 
-1. **Entra** a https://ads.google.com con la cuenta de Google de Vending (alvaroe@vendingsolutions.mx) y **crea** la cuenta de Google Ads. Si te ofrece «Crear una cuenta sin campaña» o «Cambiar a modo experto», **elígelo**.
+1. **Entra** a https://ads.google.com con la cuenta de Google de Vending (alvaroe@vendingsolutions.mx) y **crea** la cuenta de Google Ads (al 2026-12-20 esa cuenta no tiene ninguna; no uses la 591-198-8596 de la otra cuenta de Google, que está cancelada y es de otra campaña). Si te ofrece «Crear una cuenta sin campaña» o «Cambiar a modo experto», **elígelo**.
 2. **Elige** país México, zona horaria «(GMT-06:00) Ciudad de México» y moneda «Peso mexicano (MXN)». **No se pueden cambiar después.**
 3. **Captura** la forma de pago y los datos de facturación (Google pide RFC para la factura: lo escribes tú, no se guarda en ningún archivo).
 4. **Vincula** Google Ads con Google Analytics (sección 5.2, paso 2), o **avísale** a Hefesto para hacerlo juntos en tu Chrome, con tu sí en cada paso.
-5. **Elige** el escenario de presupuesto y **aprueba** que se publique la campaña.
+5. **Aprueba** que se publique la campaña, ya con su presupuesto de $150 MXN diarios.
+
+**Avance al 2026-12-20:** los pasos 1 a 4 ya están hechos (cuenta 834-857-0646, la creó Hefesto en el Chrome de Álvaro; Analytics quedó vinculado al crearla; la segunda tarjeta de Álvaro sí quedó como principal). El paso 5 también: Álvaro aprobó y la campaña quedó habilitada el 2026-12-20.
 
 Hefesto, por su parte, carga la campaña con este archivo, deja configurada la medición y hace la revisión semanal de las primeras 4 semanas.
 
-Tú: crear la cuenta, forma de pago, vincular con Analytics y elegir presupuesto. / Yo (Hefesto): cargar la campaña, medir y revisar cada semana.
+Tú: crear la cuenta, forma de pago, vincular con Analytics y aprobar la campaña. / Yo (Hefesto): cargar la campaña, medir y revisar cada semana.
