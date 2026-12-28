@@ -2,6 +2,8 @@
  * Anuncio sorpresa: la máquina de café Necta Opera.
  * Sale 1.5 s después de entrar al inicio o a una página de sector, una sola vez por visitante:
  * al aparecer guarda la fecha y no vuelve a salir en 30 días.
+ * No sale si la dirección ya trae una sección (/#maquinas, /#contacto…): quien abre un enlace directo
+ * ve esa sección sin que el anuncio la tape. Tampoco cuenta como visto: le puede salir en otra visita.
  * Para verlo otra vez (pruebas o para enseñarlo): agrega ?novedad a la dirección.
  * Sus estilos (css/novedad.css) se cargan solo cuando el anuncio va a salir.
  */
@@ -18,6 +20,7 @@
   var esSector = /^\/sectores\/[^/]+\/?(index\.html)?$/.test(ruta);
   var forzar = /[?&]novedad\b/.test(location.search);
   if (!forzar && !esInicio && !esSector) return;
+  if (!forzar && location.hash.length > 1) return;
 
   function leer() { try { return Number(localStorage.getItem(CLAVE)) || 0; } catch (e) { return 0; } }
   function guardar() { try { localStorage.setItem(CLAVE, String(Date.now())); } catch (e) { /* sin almacenamiento: no pasa nada */ } }
